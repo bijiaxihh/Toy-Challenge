@@ -62,13 +62,13 @@ We evaluate **10 frontier models across 22 reasoning configurations** on all **1
 
 Toy Challenge separates **Information Use** (acting on visible cues) from **Information Acquisition** (actively discovering hidden states and rules) across four balanced capability levels:
 
-| Information Regime | Capability Level | What It Measures | Tasks | Action Clock | Fixed Clock (0.25 s) |
-| :--- | :--- | :--- | ---: | ---: | ---: |
-| Information Use | **L1 · Perception** | Identify action-relevant object appearance, spatial relations, and motion states from observations. | 26 | 26 | 0 |
-| Information Use | **L2 · Control** | Adjust action position, orientation, magnitude, and timing to complete manipulations stably. | 27 | 25 | 2 |
-| Information Acquisition | **L3 · Exploration** | Actively observe or interact to reveal states or structures not directly observable in the current scene. | 27 | 27 | 0 |
-| Information Acquisition | **L4 · Induction** | Discover reusable relations from observations and feedback, and apply them to predict and act in unseen states. | 27 | 10 | 17 |
-| **Total** | **All Four Levels** | Shared **40-round** interaction budget per trial | **107** | **88** | **19** |
+| Information Regime | Capability Level | What It Measures | Tasks |
+| :--- | :--- | :--- | ---: |
+| Information Use | **L1 · Perception** | Identify action-relevant object appearance, spatial relations, and motion states from observations. | 26 |
+| Information Use | **L2 · Control** | Adjust action position, orientation, magnitude, and timing to complete manipulations stably. | 27 |
+| Information Acquisition | **L3 · Exploration** | Actively observe or interact to reveal states or structures not directly observable in the current scene. | 27 |
+| Information Acquisition | **L4 · Induction** | Discover reusable relations from observations and feedback, and apply them to predict and act in unseen states. | 27 |
+| **Total** | **All Four Levels** | Shared **40-round** interaction budget per trial | **107** |
 
 ### Pure-Visual Interaction Protocol
 
