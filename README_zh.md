@@ -300,8 +300,13 @@ harbor run \
   title  = {{Toy Challenge: How Well Have Visual Agents Mastered Basic Action Abilities?}},
   author = {Luo, Tongxu and Bi, Jiaxi and Huang, Zilong and
             Cheng, Yuxuan and Shi, Chenglong and Chen, Yuxin and
-            Zhang, Yi and Wu, Minghao and Xie, Longtai and
-            Xiong, Fei and Wang, Benyou and Tang, Zhengyang and Gu, Qi},
+            Zhang, Yi and Wu, Minghao and Ye, Ziang and
+            Ju, Tianjie and Lin, Aiden and Zhu, Guo and
+            Xu, Chenming and Zhang, Hejia and Chen, Shengnan and
+            Zhang, Yibo and Zhang, Shuyi and Qin, Hao and
+            Bu, Fan and Xie, Longtai and Zhang, Xiaotong and
+            Xiong, Fei and Wang, Benyou and Tang, Zhengyang and
+            Song, Xierui},
   year   = {2026},
   url    = {https://arkevo.ai/blog/how-well-have-visual-agents-mastered-basic-action-abilities/}
 }
