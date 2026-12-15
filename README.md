@@ -1,31 +1,95 @@
-# Toy Challenge
+<div align="center">
 
-English | [中文](README_zh.md) · [Blog](https://arkevo.ai/blog/how-well-have-visual-agents-mastered-basic-action-abilities/)
+<h1>Toy Challenge</h1>
 
-Toy Challenge is an interactive toy benchmark for evaluating the basic action abilities of multimodal models. Inspired by early-childhood toy manipulation, it builds simulation tasks from real-world toys with clear objectives and simple rules, testing whether models can turn visual judgments into effective actions while minimizing the influence of domain knowledge and long-horizon planning.
+<p><strong>How Well Have Visual Agents Mastered Basic Action Abilities?</strong></p>
 
-This repository packages all **107 tasks** in standard [Harbor](https://harborframework.com/) format together with reference solutions, objective verifiers, and the visual-only, zero-tool **`ToyChallengeAgent`** (`toy_challenge.agent:ToyChallengeAgent`).
+<p>
+  English | <a href="README_zh.md">中文</a> &nbsp;·&nbsp;
+  <a href="https://arkevo.ai/blog/how-well-have-visual-agents-mastered-basic-action-abilities/">Blog</a> &nbsp;·&nbsp;
+  <a href="https://github.com/bijiaxihh/Toy-Challenge/pkgs/container/toy-challenge-runtime">Runtime Image</a> &nbsp;·&nbsp;
+  <a href="https://harborframework.com/">Harbor</a>
+</p>
 
-## Overview
+<img src="media/overview.png" width="96%" alt="Toy Challenge overview: 107 interactive real-toy tasks across L1-L4, closed-loop pure-visual interaction, and frontier model L4 performance">
 
-The benchmark covers **107 tasks**, organized into four primary capability levels:
+</div>
 
-| Capability | What It Measures | Tasks |
-| --- | --- | ---: |
-| L1 · Perception | Identify action-relevant object appearance, spatial relations, and motion states from observations. | 26 |
-| L2 · Control | Adjust action position, orientation, magnitude, and timing to complete manipulations stably. | 27 |
-| L3 · Exploration | Actively observe or interact to reveal states or structures that are not directly observable in the current scene. | 27 |
-| L4 · Induction | Discover reusable relations from observations and feedback, and apply them to predict and act in unseen states. | 27 |
+**Toy Challenge** is an interactive benchmark for evaluating the basic action abilities of visual agents. Grounded in early-childhood play, it builds **107 simulation tasks** from real children's toys with clear goals and simple rules, testing whether multimodal models can turn visual observations into effective actions under pure visual feedback—without textual state hints, domain-knowledge shortcuts, or robot-specific kinematics.
 
-At initialization, the model receives the task instruction and action format. Each round, it observes a scene image along with four interaction-management fields (with no bash, file, or function-calling tools):
+This repository packages all **107 tasks** in standard [Harbor](https://harborframework.com/) format alongside verified reference solutions (`oracle`), objective verifiers, a pure runtime container image, and the visual-only, zero-tool **`ToyChallengeAgent`** (`toy_challenge.agent:ToyChallengeAgent`).
+
+## Main Results
+
+We evaluate **10 frontier models across 22 reasoning configurations** on all **107 tasks**. Each configuration runs three independent repeats per task under a shared **40-round** budget and a **64K-token** per-round output ceiling. Scores report **avg@3 (%)** (averaged across 3 repeats per task, then equally across all 107 tasks); **Tokens / Step** reports median output tokens per interaction round. Best score per column is in **bold**.
+
+| Model | Effort | Overall | L1 | L2 | L3 | L4 | Tokens / Step |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **GPT-6.2 Astra** | High | **80.4** | **100.0** | **85.2** | **76.5** | **60.5** | 126 |
+| GPT-6.2 Astra | Medium | 76.0 | 98.7 | 84.0 | **76.5** | 45.7 | 77 |
+| GPT-6.2 Astra | Low | 74.8 | 98.7 | 79.0 | 69.1 | 53.1 | 56 |
+| **GPT-6.2 Sol** | High | 64.8 | 94.9 | 69.1 | 61.7 | 34.6 | 279 |
+| GPT-6.2 Sol | Medium | 62.6 | 98.7 | 69.1 | 58.0 | 25.9 | 176 |
+| GPT-6.2 Sol | Low | 54.2 | 92.3 | 50.6 | 53.1 | 22.2 | 93 |
+| **Fable 5.2** | High | 57.6 | 84.6 | 54.3 | 50.6 | 42.0 | 1,955 |
+| Fable 5.2 | Medium | 33.0 | 48.7 | 32.1 | 30.9 | 21.0 | 452 |
+| Fable 5.2 | Low | 32.4 | 62.8 | 29.6 | 23.5 | 14.8 | 375 |
+| **GPT-6 Astra** | High | 57.3 | 94.9 | 55.6 | 48.1 | 32.1 | 196 |
+| GPT-6 Astra | Medium | 54.8 | 88.5 | 59.3 | 51.9 | 21.0 | 107 |
+| GPT-6 Astra | Low | 47.0 | 84.6 | 53.1 | 43.2 | 8.6 | 67 |
+| **GPT-6.1 Sol** | High | 48.0 | 82.1 | 50.6 | 45.7 | 14.8 | 218 |
+| GPT-6.1 Sol | Medium | 39.9 | 76.9 | 37.0 | 35.8 | 11.1 | 118 |
+| GPT-6.1 Sol | Low | 35.5 | 67.9 | 32.1 | 27.2 | 16.0 | 76 |
+| **Opus 5.5** | High | 19.0 | 28.2 | 14.8 | 22.2 | 11.1 | 408 |
+| Opus 5.5 | Medium | 10.9 | 15.4 | 11.1 | 14.8 | 2.5 | 257 |
+| Opus 5.5 | Low | 6.5 | 7.7 | 6.2 | 6.2 | 6.2 | 159 |
+| **Qwen4-Max** | Default | 16.8 | 34.6 | 8.6 | 13.6 | 11.1 | 2,048 |
+| **Kimi K3.1 Pro** | High | 10.0 | 25.6 | 6.2 | 3.7 | 4.9 | 381 |
+| **HY4** | High | 10.0 | 25.6 | 4.9 | 6.2 | 3.7 | 1,197 |
+| **DeepSeek V4.1** | High | 2.2 | 5.1 | 1.2 | 2.5 | 0.0 | 1,298 |
+
+**Key Findings:**
+
+- **Steep frontier gap & token inefficiency:** **GPT-6.2 Astra** leads at **80.4%** overall (**60.5%** on L4) with just 126 tokens/step, while six of ten models score below **15%** on L4. Longer reasoning outputs alone do not substitute for visual-action grounding.
+- **Information Use outpaces Information Acquisition:** Every model drops sharply from L1 Perception to L4 Induction (e.g., GPT-6.2 Astra drops from **100.0%** on L1 to **60.5%** on L4), revealing active discovery as the primary bottleneck.
+- **Test-time reasoning scales Use far better than Acquisition:** Increasing reasoning effort from Low to High resolves a larger share of remaining failures on Information Use (L1–L2, mean **30.2%**) than on Information Acquisition (L3–L4, mean **18.5%**) across all six multi-effort models.
+
+<p align="center">
+  <img src="media/reasoning_scaling.png" width="92%" alt="Test-time reasoning scaling across Low, Medium, and High effort: Information Use vs Information Acquisition">
+</p>
+
+## Benchmark Overview
+
+Toy Challenge separates **Information Use** (acting on visible cues) from **Information Acquisition** (actively discovering hidden states and rules) across four balanced capability levels:
+
+| Information Regime | Capability Level | What It Measures | Tasks | Action Clock | Fixed Clock (0.25 s) |
+| :--- | :--- | :--- | ---: | ---: | ---: |
+| Information Use | **L1 · Perception** | Identify action-relevant object appearance, spatial relations, and motion states from observations. | 26 | 26 | 0 |
+| Information Use | **L2 · Control** | Adjust action position, orientation, magnitude, and timing to complete manipulations stably. | 27 | 25 | 2 |
+| Information Acquisition | **L3 · Exploration** | Actively observe or interact to reveal states or structures not directly observable in the current scene. | 27 | 27 | 0 |
+| Information Acquisition | **L4 · Induction** | Discover reusable relations from observations and feedback, and apply them to predict and act in unseen states. | 27 | 10 | 17 |
+| **Total** | **All Four Levels** | Shared **40-round** interaction budget per trial | **107** | **88** | **19** |
+
+### Pure-Visual Interaction Protocol
+
+At initialization, the model receives the task instruction and action schema. Each round, it observes a scene image together with four interaction-management fields—with **no** bash, file, or function-calling tools:
 
 ```json
 {"attempt": 1, "step": 7, "step_budget": 40, "steps_remaining": 34}
 ```
 
-Each trial shares a **40-round** budget; resets do not replenish the budget. Tasks with the `action` clock allow 1–3 actions per round; tasks with **fixed = 0.25 s** accept one action per round. Simulation pauses during model reasoning and network transport; in fixed mode, submitting an action advances the simulation by one fixed interval while ongoing actions and the environment continue evolving. The clock mode is determined by each toy's mechanics and is independent of the primary capability level.
+- **Shared 40-round budget & dual clocks:** Each trial shares **40 rounds**; resets do not replenish the budget. `action`-clock tasks accept 1–3 actions per round; `fixed = 0.25 s` tasks accept one action per round. Simulation pauses during model reasoning and network transport; in fixed mode, submitting an action advances the simulation by one fixed interval while ongoing motion continues evolving.
+- **Passive settlement:** Once the budget is exhausted or the agent stops acting, the environment holds existing controls and grips and steps passively every 0.25 s until success, failure, or the settlement ceiling (30 s by default, or `settlement_seconds` in task metadata). Settlement never invokes the model, increments Step / Action counts, or releases/stops/resets on the model's behalf.
 
-The budget bounds model decisions while submitted actions continue resolving. Once the budget is exhausted or the agent stops acting, the environment holds the existing controls and grips and steps passively every 0.25 s until the task succeeds, fails, or reaches the settlement ceiling (30 s by default; longer processes declare `settlement_seconds` in task metadata). Settlement never calls the model, increments Step / Action counts, or releases/stops/resets on the model's behalf. If an action still has not finished within the ceiling, the trial is flagged as an environment error rather than a model failure.
+### Task Construction & Quality Assurance
+
+Every task progresses from real toy prototypes through Three.js / Canvas + Rapier physics implementation, schema-only oracle and negative-perturbation gating, development-model stress-testing, and frame-by-frame human Dashboard sign-off:
+
+<p align="center">
+  <img src="media/pipeline.png" width="94%" alt="Five-stage task creation and quality-assurance pipeline leading to 107 locked tasks">
+</p>
+
+### Repository Layout
 
 ```text
 tasks/                      107 standard Harbor tasks (task.toml, instruction.md, environment/env/, solution/, tests/test.sh)
@@ -35,21 +99,21 @@ docker/runtime.Dockerfile   Pure runtime dependency image (Playwright + Chromium
 configs/models.yaml         Example model and endpoint configurations
 ```
 
-## Usage
+## Quick Start
 
-### Installation & Runtime Image
+### 1. Pull Runtime Image & Install Harbor
 
 Requires Python 3.11+ and Docker.
 
 ```bash
-# 1. Pull the pure runtime image (or build locally via docker/runtime.Dockerfile)
+# Pull the pure runtime image (or build locally via docker/runtime.Dockerfile)
 docker pull ghcr.io/bijiaxihh/toy-challenge-runtime:v1
 
-# 2. Install Harbor with ToyChallengeAgent
+# Install Harbor with ToyChallengeAgent
 uv tool install --with . harbor
 ```
 
-### Run Reference Solutions (Oracle, No Model API)
+### 2. Run Reference Solutions (Oracle, No Model API)
 
 ```bash
 # Single task (e.g., fishing)
@@ -59,7 +123,7 @@ harbor trial start -p tasks/induction-goliath-fishing -a oracle --force-build
 harbor run -p tasks/ -a oracle --force-build -n 4
 ```
 
-### Run Model Evaluations (Visual-Only, Zero Tools)
+### 3. Run Model Evaluations (Visual-Only, Zero Tools)
 
 Supports `responses`, `messages`, `chat`, and `gemini` protocols, with a 64K-token per-round output cap (`max_tokens = 65536`) by default:
 
@@ -87,41 +151,6 @@ Common `--ak` options:
 - `api_model`: optional gateway routing model ID
 
 Each trial writes binary success (`0`/`1`) to `verifier/reward.txt`, full `steps`, `actions`, `termination`, and `settlement` metrics to `verifier/result.json`, and visual interaction trajectories to `agent/trajectory.json` (ATIF-v1.8) and `agent/frames/`.
-
-## Evaluation Results
-
-We evaluate **10 models across 22 reasoning configurations** on all **107 tasks**. Each configuration is run three times per task under a shared **40-round** budget with a **64K-token** per-round output limit; the table below reports **avg@3 success rate (%)** (averaged across three runs per task, then equally across tasks). See our [blog post](https://arkevo.ai/blog/how-well-have-visual-agents-mastered-basic-action-abilities/) for detailed analyses and trajectory case studies.
-
-| Model | Reasoning | Overall | L1 | L2 | L3 | L4 |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| GPT-6.2 Astra | High | 80.4 | 100.0 | 85.2 | 76.5 | 60.5 |
-| GPT-6.2 Astra | Medium | 77.3 | 98.7 | 85.2 | 79.0 | 46.9 |
-| GPT-6.2 Astra | Low | 75.9 | 98.7 | 79.0 | 72.8 | 53.7 |
-| Fable 5.2 | High | 57.9 | 84.6 | 54.3 | 51.9 | 42.0 |
-| Fable 5.2 | Medium | 33.3 | 48.7 | 33.3 | 30.9 | 21.0 |
-| Fable 5.2 | Low | 32.6 | 62.8 | 30.2 | 23.5 | 14.8 |
-| GPT-6.2 Sol | High | 65.1 | 94.9 | 69.1 | 63.0 | 34.6 |
-| GPT-6.2 Sol | Medium | 62.9 | 98.7 | 69.1 | 59.3 | 25.9 |
-| GPT-6.2 Sol | Low | 55.0 | 93.6 | 51.9 | 53.7 | 22.2 |
-| GPT-6 Astra | High | 57.9 | 94.9 | 57.4 | 48.8 | 32.1 |
-| GPT-6 Astra | Medium | 55.1 | 88.5 | 59.3 | 53.1 | 21.0 |
-| GPT-6 Astra | Low | 47.4 | 84.6 | 53.1 | 44.4 | 8.6 |
-| GPT-6.1 Sol | High | 48.0 | 82.1 | 50.6 | 45.7 | 14.8 |
-| GPT-6.1 Sol | Medium | 40.2 | 76.9 | 38.3 | 35.8 | 11.1 |
-| GPT-6.1 Sol | Low | 36.0 | 67.9 | 32.1 | 29.0 | 16.0 |
-| Opus 5.5 | High | 20.1 | 28.2 | 14.8 | 22.2 | 14.5 |
-| Opus 5.5 | Medium | 11.3 | 15.4 | 11.1 | 14.8 | 2.9 |
-| Opus 5.5 | Low | 7.0 | 7.7 | 6.8 | 6.2 | 7.2 |
-| Qwen4-Max | — | 16.8 | 34.6 | 8.6 | 13.6 | 11.1 |
-| Kimi K3.1 Pro | High | 10.7 | 25.6 | 8.6 | 4.3 | 4.9 |
-| HY4 | High | 10.3 | 25.6 | 6.2 | 6.2 | 3.7 |
-| DeepSeek V4.1 | High | 2.2 | 5.1 | 1.2 | 2.5 | 0.0 |
-
-**Key Findings:**
-
-- **Most frontier models still struggle with basic action abilities:** **GPT-6.2 Astra** leads with **60.5%** on L4 rule induction (**80.4%** overall), followed by **Fable 5.2** (42.0% on L4) and **GPT-6.2 Sol** (34.6% on L4). Six of ten models score below 15% on L4 (Qwen4-Max, Kimi K3.1 Pro, HY4, and DeepSeek V4.1 range from 0% to 11.1%).
-- **Models use information better than they discover it:** Even the strongest model, GPT-6.2 Astra, achieves 100.0% on L1 perception and 85.2% on L2 control compared with 60.5% on L4 induction; all ten models score higher on perception than on induction.
-- **Reasoning scales information use better than information acquisition:** Across all six models compared across reasoning settings, higher reasoning effort eliminates a larger share of failures in using available information (L1–L2) than in acquiring information through interaction (L3–L4).
 
 ## Task List (107 Tasks)
 
