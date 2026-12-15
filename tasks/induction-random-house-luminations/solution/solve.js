@@ -1,0 +1,2 @@
+const route=[1,2,1,2,3,4,2,4,2,4,2,4,2,3];
+export default{next(s){if(s.phase!=='active')return null;if(!s.held)return{action:'grip',...s.pixels.grip};const move=s.events.filter(e=>e.kind==='tilt').length;const corner=route[move];if(corner===undefined)return null;const v=s.cornerVectors[corner-1],n=Math.hypot(v[0],v[1]);return{action:'rotate',axis_x:v[1]/n,axis_y:-v[0]/n,axis_z:0,degrees:Math.acos(Math.max(-1,Math.min(1,v[2])))*180/Math.PI};}};

@@ -1,0 +1,1 @@
+{"oneOf":[{"type":"object","properties":{"action":{"enum":["launch","retrieve"]},"arm":{"enum":["blue","red","yellow", "green"]}},"required":["action","arm"],"additionalProperties":false},{"type":"object","properties":{"action":{"const":"wait"}},"required":["action"],"additionalProperties":false}]}

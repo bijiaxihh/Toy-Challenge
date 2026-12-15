@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "grip"
+        },
+        "object": {
+          "type": "string",
+          "enum": [
+            "front",
+            "side",
+            "token"
+          ]
+        }
+      },
+      "required": [
+        "action",
+        "object"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "slide"
+        },
+        "millimetres": {
+          "type": "number",
+          "description": "Relative travel; positive outward, negative inward."
+        }
+      },
+      "required": [
+        "action",
+        "millimetres"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "move"
+        },
+        "right": {
+          "type": "number",
+          "description": "Millimetres world +X"
+        },
+        "up": {
+          "type": "number",
+          "description": "Millimetres world +Y"
+        },
+        "forward": {
+          "type": "number",
+          "description": "Millimetres world +Z"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "release"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "look"
+        },
+        "azimuth": {
+          "type": "number",
+          "description": "Absolute orbit degrees"
+        },
+        "elevation": {
+          "type": "number",
+          "description": "Elevation degrees",
+          "minimum": -5,
+          "maximum": 85
+        },
+        "distance": {
+          "type": "number",
+          "description": "Camera distance in millimetres",
+          "minimum": 180,
+          "maximum": 1300
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "wait"
+        },
+        "seconds": {
+          "type": "number",
+          "description": "Simulation time",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "action",
+        "seconds"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

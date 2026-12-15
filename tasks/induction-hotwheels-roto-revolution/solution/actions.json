@@ -1,0 +1,77 @@
+[
+  {
+    "noop": true
+  },
+  {
+    "action": "look",
+    "azimuth": 45,
+    "elevation": 12
+  },
+  {
+    "noop": true
+  },
+  {
+    "action": "setting",
+    "side": "right",
+    "level": 2
+  },
+  {
+    "action": "launch",
+    "side": "right"
+  },
+  {
+    "noop": true
+  },
+  {
+    "action": "launch",
+    "side": "left"
+  },
+  {
+    "noop": true
+  },
+  {
+    "noop": true
+  },
+  {
+    "noop": true
+  },
+  {
+    "noop": true
+  },
+  {
+    "noop": true
+  },
+  {
+    "noop": true
+  },
+  {
+    "noop": true
+  },
+  {
+    "noop": true
+  },
+  {
+    "noop": true
+  },
+  {
+    "noop": true
+  },
+  {
+    "noop": true
+  },
+  {
+    "noop": true
+  },
+  {
+    "noop": true
+  },
+  {
+    "noop": true
+  },
+  {
+    "noop": true
+  },
+  {
+    "noop": true
+  }
+]

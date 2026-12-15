@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BabyToy · 视频与轨迹</title>
+<link rel="stylesheet" href="/ui.css">
+<style>
+.review { display:grid; grid-template-columns:270px minmax(0,1fr); gap:18px; }
+#runs { max-height:85vh; overflow:auto; }
+.trial { display:block; width:100%; text-align:left; border:1px solid var(--line); border-radius:8px; padding:10px; margin-bottom:8px; background:white; cursor:pointer; }
+.trial.active { outline:2px solid var(--accent); }
+#video,#still,#initialPreview { display:block; width:100%; max-height:65vh; background:#ebe8e1; border-radius:8px; object-fit:contain; }
+#timeline { max-height:360px; overflow:auto; margin-top:14px; }
+.inspection { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+#instruction { white-space:pre-wrap; max-height:400px; overflow:auto; }
+@media(max-width:850px) { .review { grid-template-columns:1fr; } #runs { max-height:240px; } .inspection { grid-template-columns:1fr; } }
+</style>
+<body>
+<header class="top">
+  <a id="overview" href="/">← 题目总览</a>
+  <h1 id="title" style="margin-top:8px">加载中…</h1><div id="ability" class="sub"></div><div id="sub" class="sub"></div>
+  <div class="filters"><a id="play" class="btn primary">直接试玩</a>
+    <label>Job <select id="job"><option value="">全部</option></select></label>
+    <label>Agent <select id="agent"><option value="">全部</option></select></label>
+    <label>状态 <select id="status"><option value="">全部</option><option value="success">成功</option><option value="failed">失败</option><option value="error">异常 / 不计分</option><option value="running">运行中</option></select></label>
+    <span class="muted" id="updated"></span>
+  </div>
+</header>
+<main class="wrap">
+  <details class="panel" style="margin-bottom:18px"><summary>题目说明</summary><div id="instruction"></div></details>
+  <div class="review"><aside><div class="muted" id="runCount"></div><div id="runs"></div></aside>
+    <div class="panel">
+      <h3 id="selection">选择一局查看</h3><div class="muted" id="videoNote"></div>
+      <div id="reviewNote" class="muted" style="white-space:pre-wrap;margin:10px 0" hidden></div>
+      <img id="initialPreview" alt="环境初始场景，非评测录像" hidden>
+      <video id="video" controls playsinline preload="metadata" hidden></video>
+      <div class="filters" id="playbackControls" hidden><label>播放速度 <select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        <button class="btn small" id="previous">上一个动作</button><button class="btn small" id="next">下一个动作</button>
+        <a class="btn small" id="reviewVideo" target="_blank" rel="noopener" hidden>查看分阶段慢放（仅供复盘）</a></div>
+      <div id="timeline"></div>
+      <div class="inspection" id="inspection" hidden><div><b id="actionTitle">动作与内部诊断</b><p class="muted">内部诊断用于复盘；模型实际收到的内容由本局观测协议决定。</p><pre id="feedback"></pre></div><div><b>模型回复</b><pre id="reply"></pre></div></div>
+      <details id="observation" hidden><summary>该动作之后的观测截图</summary><img id="still" alt="所选动作后的观测画面" hidden></details>
+      <pre id="error" hidden></pre>
+    </div>
+  </div>
+</main>
+<script type="module">
+import {esc,media,kind,statusTag,abilityText} from '/shell/review.js';
+const $ = id=>document.getElementById(id), query = new URLSearchParams(location.search), id = query.get('id');
+const overviewQuery=new URLSearchParams();
+for(const key of ['q','job','model','ability'])if(query.get(key))overviewQuery.set(key,query.get(key));
+$('overview').href='/'+(overviewQuery.size?'?'+overviewQuery:'');
+let task, selected=query.get('trial'), detail, actions=[], chosen=-1, initial=true;
+const kinds={oracle:'参考解',model:'模型',negative:'负例',human:'人工试玩',diagnostic:'动作对照'};
+function options(id,values) { const value=$(id).value; $(id).innerHTML='<option value="">全部</option>'+values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join(''); $(id).value=values.includes(value)?value:''; }
+function render() {
+  const trials=task.trials.filter(t=>(!$('job').value||t.run===$('job').value)&&(!$('agent').value||t.agent===$('agent').value)&&(!$('status').value||($('status').value==='error'?['environment_error','technical_failure','excluded'].includes(t.status):t.status===$('status').value)));
+  $('runCount').textContent=`${trials.length} 局记录`;
+  $('runs').innerHTML=trials.map(t=>`<button class="trial ${t.path===selected?'active':''}" data-path="${esc(t.path)}"><b>${esc(t.agent)}</b> · seed ${t.seed}<br>${statusTag(t)}<div class="meta">${kinds[kind(t)]} · ${t.steps??'—'} Step / ${t.actions??'—'} Action<br>${esc(t.run)}<br>${esc(new Date(t.mtime*1000).toLocaleString())}</div></button>`).join('')||'<p class="muted">没有符合条件的运行记录。</p>';
+  for(const b of $('runs').querySelectorAll('button'))b.onclick=()=>openTrial(b.dataset.path);
+  return trials;
+}
+function showInitial() {
+  selected=null;detail=null;actions=[];chosen=-1;
+  $('video').pause();$('video').removeAttribute('src');$('video').hidden=true;
+  for(const name of ['playbackControls','inspection','observation','error','reviewNote'])$(name).hidden=true;
+  $('timeline').innerHTML='';
+  $('selection').textContent='初始场景';
+  $('videoNote').textContent=task.trials.length?'当前筛选没有运行记录；下方为环境初始预览。':'尚未运行评测，没有视频或成绩。下方为环境初始预览。';
+  const preview=$('initialPreview');preview.hidden=!task.preview_url;
+  preview.onerror=()=>{preview.hidden=true;$('videoNote').textContent+=' 初始预览加载失败。';};
+  if(task.preview_url && preview.getAttribute('src')!==task.preview_url)preview.src=task.preview_url;
+}
+function inspect(index,seek=false) {
+  const e=actions[index]; if(!e)return;
+  chosen=index;
+  for(const row of $('timeline').querySelectorAll('[data-index]'))row.classList.toggle('active',Number(row.dataset.index)===index);
+  $('actionTitle').textContent=e.type==='settlement'?'自动结算 · 不计 Step / Action':`Step ${e.step??'—'}${e.action_index?' · Action '+e.action_index:''}`;
+  $('feedback').textContent=JSON.stringify(e.action?{action:e.action,result:e.result,feedback:e.observation?.feedback,text:e.observation?.text}:e.observation??e.error??e,null,2);
+  const step=detail.events.find(s=>s.type==='step'&&s.attempt===e.attempt&&s.step===e.step);
+  $('reply').textContent=e.type==='settlement'?'基建被动推进，未调用模型。':step?.reply_text || step?.note || (detail.config.agent.label==='oracle'?'参考策略':kind({agent:detail.config.agent.label})==='negative'?'固定负例动作':'这一时刻没有模型回复');
+  if(e.frame){$('still').src=media(detail.path+'/'+e.frame);$('still').hidden=false;}
+  else $('still').hidden=true;
+  const point=detail.video_meta?.timeline?.find(t=>t.frame===e.frame);
+  if(seek&&point&&detail.video){$('video').currentTime=point.start;$('video').pause();}
+}
+async function openTrial(path,refresh=false) {
+  selected=path; render();
+  const response=await fetch('/api/trial?path='+encodeURIComponent(path));
+  if(!response.ok){$('error').hidden=false;$('error').textContent='无法加载记录';return;}
+  const loaded=await response.json();
+  if(selected!==path)return;
+  detail=loaded;
+  $('initialPreview').hidden=true;
+  for(const name of ['playbackControls','inspection','observation'])$(name).hidden=false;
+  const q=new URLSearchParams(location.search);q.set('trial',path);history.replaceState(null,'','?'+q);
+  const r=detail.result;
+  $('selection').textContent=`${detail.config.agent.label} · seed ${detail.config.seed} · ${detail.status} · ${r?.steps??'—'} Step / ${r?.actions??'—'} Action`;
+  $('selection').textContent+=` · ${detail.config.agent.observation_protocol??'image-with-feedback-v1'} · 包 ${(detail.config.task.hash??'未记录').slice(0,12)}`;
+  if(detail.rescored)$('selection').textContent+=` · 复核修正（原成绩：${detail.recorded_status}）`;
+  else if(detail.review_applied)$('selection').textContent+=` · 复核不计分（原成绩：${detail.recorded_status}）`;
+  const review=detail.review;
+  $('reviewNote').hidden=!(detail.review_applied||detail.review_error);
+  $('reviewNote').textContent=detail.review_error ? '复核记录无效，未改成绩。'+detail.review_error
+    :detail.rescored ? `复核修正：${detail.recorded_status} → ${detail.status}；原始 ${r.steps} Step / ${r.actions} Action 及录像保留，未重新调用模型。${review.completed_step?`\n复核确认第 ${review.completed_step} 轮已成功${detail.recorded_status==='technical_failure'?'，之后发生技术中断，原异常记录保留':''}。`:''}\n${review.note}\n评分版本：${review.scoring_task_version} · 包 ${review.scoring_task_hash}\n证据：${review.evidence.join('\n')}`
+    :detail.review_applied ? review.note??'' : '';
+  const videoURL=media(path+'/video.mp4');
+  $('reviewVideo').hidden=!detail.review_video;
+  $('reviewVideo').textContent=detail.settlement?'查看被动结算复核录像':'查看分阶段慢放（仅供复盘）';
+  if(detail.review_video)$('reviewVideo').href=media(path+'/review-video.mp4');
+  else $('reviewVideo').removeAttribute('href');
+  if(detail.video && $('video').getAttribute('src')!==videoURL){$('video').src=videoURL;$('video').playbackRate=Number($('speed').value);}
+  $('video').hidden=!detail.video;
+  $('videoNote').textContent=detail.video_meta?.format==='simulation-v1'
+    ? `连续仿真录像 · ${detail.video_meta.fps??25} fps · ${detail.video_meta.timeline?.length?'点击动作定位视频':'原记录无动作时间映射，可直接播放视频'}`
+    :detail.video?'旧录像：仅包含观测截图，无法呈现动作中间过程。':'尚无视频；下方可查看已有动作和截图。';
+  $('error').hidden=!(r?.detail||detail.video_error);
+  $('error').textContent=[r?.detail,detail.video_error?.detail].filter(Boolean).join('\n');
+  actions=detail.events.filter(e=>e.type==='reset'||e.type==='action'||e.type==='settlement'||e.type==='technical_error'||(e.type==='step'&&e.invalid));
+  $('timeline').innerHTML=`<table class="steps"><thead><tr><th>Step / Action</th><th>动作</th><th>结果</th></tr></thead><tbody>${actions.map((e,i)=>`<tr data-index="${i}" data-frame="${esc(e.frame??'')}"><td>${e.type==='settlement'?'不计步数':e.type==='reset'?'开始':`${e.step??'—'} / ${e.action_index??'—'}`}</td><td><code>${esc(e.type==='settlement'?`自动结算 ${e.simulated_seconds} 秒`:e.type==='reset'?'重置':JSON.stringify(e.action??e.message??e.error))}</code></td><td>${e.type==='settlement'?esc(e.phase):e.result?(e.result.accepted?'接受':esc(e.result.error)):e.type==='technical_error'?'异常':''}</td></tr>`).join('')}</tbody></table>`;
+  for(const row of $('timeline').querySelectorAll('[data-index]'))row.onclick=()=>inspect(Number(row.dataset.index),true);
+  inspect(refresh?Math.min(chosen,actions.length-1):0);
+}
+$('video').ontimeupdate=()=>{
+  const time=$('video').currentTime;
+  const point=detail?.video_meta?.timeline?.find(t=>time>=t.start&&time<t.end);
+  if(point){const index=actions.findIndex(e=>e.frame===point.frame);if(index!==chosen)inspect(index);}
+};
+$('speed').onchange=()=>$('video').playbackRate=Number($('speed').value);
+$('previous').onclick=()=>inspect(Math.max(0,chosen-1),true);
+$('next').onclick=()=>inspect(Math.min(actions.length-1,chosen+1),true);
+for(const key of ['job','agent','status'])$(key).onchange=async()=>{
+  const q=new URLSearchParams(location.search);
+  for(const [field,control] of [['job','job'],['model','agent']]){
+    if($(control).value)q.set(field,$(control).value);else q.delete(field);
+  }
+  q.delete('trial');history.replaceState(null,'','?'+q);
+  const visible=render();
+  if(!visible.some(t=>t.path===selected)){if(visible.length)await openTrial(visible[0].path);else showInitial();}
+};
+async function refresh(){
+  try{
+    const response=await fetch('/api/task?id='+encodeURIComponent(id));
+    if(!response.ok)throw new Error('题目不存在');
+    task=await response.json();
+    $('title').textContent=task.meta.title;document.title='BabyToy · '+task.meta.title;
+    $('ability').textContent=abilityText(task.meta);
+    $('sub').textContent=`${task.id} · ${task.meta.version??''} · ${task.meta.toy??''}`;
+    $('instruction').textContent=task.instruction||task.error;
+    $('play').href='/play?task='+encodeURIComponent(id);$('play').hidden=!task.available;
+    options('job',[...new Set(task.trials.map(t=>t.run))].sort());options('agent',[...new Set(task.trials.map(t=>t.agent))].sort());
+    if(initial){
+      const explicit=task.trials.find(t=>t.path===selected);
+      for(const [control,value] of [['job',explicit?.run??query.get('job')],['agent',explicit?.agent??query.get('model')]]){
+        $(control).value=[...$(control).options].some(o=>o.value===value)?value:'';
+      }
+      if(!explicit)selected=null;
+    }
+    const visible=render();
+    if(initial){initial=false;const first=selected??visible[0]?.path;if(first)await openTrial(first);else showInitial();}
+    else if(!selected&&visible.length)await openTrial(visible[0].path);
+    else if(selected&&(!detail?.result||JSON.stringify(visible.find(t=>t.path===selected)?.review)!==JSON.stringify(detail.review)))await openTrial(selected,true);
+    $('updated').textContent='更新于 '+new Date().toLocaleTimeString();
+  }catch(error){$('updated').textContent=error.message;}
+}
+await refresh();setInterval(()=>{if(!document.hidden)refresh();},10000);
+</script>
+</body>
+</html>

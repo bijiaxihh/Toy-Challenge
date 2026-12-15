@@ -1,0 +1,37 @@
+# One profile = one model + one wire protocol. Four protocols (toychest/models/__init__.py):
+#   chat       POST {base_url}/chat/completions             generic fallback, no cache guarantee
+#   responses  POST {base_url}/responses                     OpenAI; automatic prefix cache
+#   messages   POST {base_url}/messages                      Anthropic; automatic + explicit cache_control
+#   gemini     POST {base_url}/models/{model}:generateContent  Google; implicit cache
+# `extra` is merged into the request body unchanged (effort / thinking settings live here).
+# Gateway URLs are configured per profile; credentials come from process env or .env.
+# Messages cache hits on compatible gateways require explicit content-block breakpoints.
+
+profiles:
+  astra-low:
+    protocol: responses
+    model: gpt-6-astra
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    extra: { reasoning: { effort: low } }
+
+  astra-high:
+    protocol: responses
+    model: gpt-6-astra
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    extra: { reasoning: { effort: high } }
+
+  opus-low:
+    protocol: messages
+    model: claude-opus-5-5
+    base_url: https://api.anthropic.com/v1
+    api_key_env: ANTHROPIC_AUTH_TOKEN
+    extra: { output_config: { effort: low } }
+
+  opus-high:
+    protocol: messages
+    model: claude-opus-5-5
+    base_url: https://api.anthropic.com/v1
+    api_key_env: ANTHROPIC_AUTH_TOKEN
+    extra: { output_config: { effort: high } }

@@ -1,0 +1,29 @@
+// Independent passive constrained-shaft equations. Source dimensions are facts;
+// no manufacturer implementation is imported. See provenance.md.
+export const LOW=2*Math.PI*.018,HIGH=2*Math.PI*.125,TORQUE=.00001648875;
+const disc=(r,d)=>Math.PI*d*r**4/2, GK=.0000047829*2.5/(HIGH-LOW),CK=.0000185256*2.5/(Math.PI*1.6);
+export function solve(a,b){const n=b.length;if(!n)return[];const m=a.map((r,i)=>[...r,b[i]]);for(let i=0;i<n;i++){let p=i;for(let j=i+1;j<n;j++)if(Math.abs(m[j][i])>Math.abs(m[p][i]))p=j;[m[p],m[i]]=[m[i],m[p]];const d=m[i][i];if(Math.abs(d)<1e-20)throw Error('singular constrained mass');for(let k=i;k<=n;k++)m[i][k]/=d;for(let j=0;j<n;j++)if(j!==i){const f=m[j][i];for(let k=i;k<=n;k++)m[j][k]-=f*m[i][k];}}return m.map(r=>r[n]);}
+function nullspace(rows,n){const a=rows.map(r=>r.slice()),pivot=[];let row=0;for(let col=0;col<n&&row<a.length;col++){let p=row;for(let j=row+1;j<a.length;j++)if(Math.abs(a[j][col])>Math.abs(a[p][col]))p=j;if(Math.abs(a[p][col])<1e-10)continue;[a[p],a[row]]=[a[row],a[p]];const d=a[row][col];for(let k=col;k<n;k++)a[row][k]/=d;for(let j=0;j<a.length;j++)if(j!==row){const f=a[j][col];for(let k=col;k<n;k++)a[j][k]-=f*a[row][k];}pivot.push(col);row++;}const free=Array.from({length:n},(_,i)=>i).filter(i=>!pivot.includes(i));return Array.from({length:n},(_,i)=>free.map(c=>i===c?1:pivot.includes(i)?-a[pivot.indexOf(i)][c]:0));}
+export function createPhysics(){
+ const shafts=[],ports={},gates=[],bases=[],junctions=[],switches={};
+ function add(name,r,I,d,ps,k=0,rest=0){const i=shafts.length;shafts.push({name,r,I,d,k,rest});for(const p of ps)ports[p.join(':')]=i;return i;}
+ for(const p of[0,3]){bases.push(add('base'+p,.03398/2,disc(.03398/2,.1),.02,[[p,0]]));gates.push(add('gate'+p,.063772/2,disc(.063772/2,.1),.02,[[p,2]],GK,LOW));}
+ for(const p of[1,2,4,5,6]){const group=[];for(let l=0;l<3;l++){const r=[.033941,.022638,.011348][l],I=disc(r,.1),total=l===0?2*I+disc(.0045,.1):I;group.push(add('junction'+p+':'+l,r,total,l===0?.5*I/total:.5,[[p,l]]));}junctions.push(group);}
+ const w=.025771/2,ir=-.014/.0364,dr=-ir*.014/.042;
+ const motor=add('motor',w,disc(w,.1)+ir**2*disc(.0364/2,.1)+dr**2*disc(.042/2,.1),.02,[0,1,2].map(l=>[12,l]));
+ const flywheel=add('flywheel',w,disc(w,50*4.43/14.4456),.5,[0,1,2].map(l=>[13,l]));
+ const cap=add('capacitor',.041168/2,disc(.041168/2,.1),5,[0,1,2].map(l=>[14,l]),CK);
+ for(const p of[16,29])switches[p]=add('switch'+p,.041168/2,disc(.041168/2,.1),.02,[0,1,2].map(l=>[p,l]));
+ add('resistor',.041168/2,disc(.041168/2,300/500),60,[0,1,2].map(l=>[30,l]));
+ const n=shafts.length,theta=shafts.map(s=>s.rest),velocity=Array(n).fill(0),selector=[1,1];let N=[],A=[],freeSwitch={16:true,29:true};
+ const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+ function rebuild(loops){A=[];for(const [b,m,t]of junctions){const r=Array(n).fill(0);r[b]=-3;r[m]=2;r[t]=1;A.push(r);}for(const loop of loops){if(!loop.contacts.length)continue;const first=loop.contacts[0],i=ports[first.part+':'+first.level];for(const c of loop.contacts.slice(1)){const j=ports[c.part+':'+c.level],r=Array(n).fill(0);r[i]=shafts[i].r*(first.cw?1:-1);r[j]-=shafts[j].r*(c.cw?1:-1);const norm=Math.hypot(...r);if(norm)A.push(r.map(v=>v/norm));}}for(const[p,free]of Object.entries(freeSwitch))if(!free){const r=Array(n).fill(0);r[switches[p]]=1;A.push(r);}N=nullspace(A,n);const d=N[0].length;if(!d){velocity.fill(0);return;}const M=Array.from({length:d},()=>Array(d).fill(0)),b=Array(d).fill(0);for(let k=0;k<n;k++)for(let i=0;i<d;i++){b[i]+=N[k][i]*shafts[k].I*velocity[k];for(let j=0;j<d;j++)M[i][j]+=N[k][i]*shafts[k].I*N[k][j];}const v=solve(M,b);for(let k=0;k<n;k++)velocity[k]=dot(N[k],v);}
+ function step(dt,drive,hand=null){const d=N[0].length;if(!d)return{work:0,reaction:0};const H=Array.from({length:d},()=>Array(d).fill(0)),rhs=Array(d).fill(0),friction=shafts.map(s=>s.I*s.d);for(let j=0;j<2;j++){const u=Math.max(0,Math.min(1,(selector[j]*theta[gates[j]]-LOW)/(HIGH-LOW))),damp=Math.max(.5,100**(2*(1-u))-1);friction[bases[j]]=disc(shafts[bases[j]].r,damp/100)*damp;}for(let k=0;k<n;k++){const s=shafts[k],rest=gates.includes(k)?selector[gates.indexOf(k)]*LOW:s.rest;const b=s.I*velocity[k]+dt*((k===motor?drive:0)-s.k*(theta[k]-rest)),h=s.I+dt*friction[k]+dt*dt*s.k;for(let i=0;i<d;i++){rhs[i]+=N[k][i]*b;for(let j=0;j<d;j++)H[i][j]+=N[k][i]*h*N[k][j];}}
+  let v=solve(H,rhs),fixed=[],reaction=0;
+  function constrained(){if(!fixed.length)return solve(H,rhs);const m=fixed.length,Q=Array.from({length:d+m},()=>Array(d+m).fill(0)),b=[...rhs,...fixed.map(f=>f.speed)];for(let i=0;i<d;i++)for(let j=0;j<d;j++)Q[i][j]=H[i][j];for(let a=0;a<m;a++)for(let i=0;i<d;i++){Q[i][d+a]=N[fixed[a].shaft][i];Q[d+a][i]=N[fixed[a].shaft][i];}return solve(Q,b);}
+  if(hand){fixed=[{shaft:hand.shaft,speed:(hand.target-theta[hand.shaft])/dt,hand:true}];try{const x=constrained();reaction=Math.abs(x[d]/dt);if(reaction<=.004)v=x.slice(0,d);else{fixed=[];const torque=Math.max(-.004,Math.min(.004,-x[d]/dt));for(let i=0;i<d;i++)rhs[i]+=dt*torque*N[hand.shaft][i];v=solve(H,rhs);}}catch{fixed=[];}}
+  for(let pass=0;pass<3;pass++){let changed=false;for(let j=0;j<2;j++){const g=gates[j];if(fixed.some(x=>x.shaft===g))continue;const lo=selector[j]>0?LOW:-HIGH,hi=selector[j]>0?HIGH:-LOW,after=theta[g]+dt*dot(N[g],v);if(after<lo||after>hi){fixed.push({shaft:g,speed:((after<lo?lo:hi)-theta[g])/dt});changed=true;}}if(!changed)break;try{v=constrained().slice(0,d);}catch{break;}}
+  for(let k=0;k<n;k++){velocity[k]=dot(N[k],v);theta[k]+=dt*velocity[k];}return{work:drive*velocity[motor]*dt,reaction};
+ }
+ return{shafts,ports,gates,bases,motor,flywheel,cap,theta,velocity,selector,freeSwitch,rebuild,step,driveRatio:dr,constraintError:()=>Math.max(0,...A.map(r=>Math.abs(dot(r,velocity)))),snapshot:()=>({theta:theta.slice(),velocity:velocity.slice(),selector:selector.slice(),freeSwitch:{...freeSwitch}})};
+}

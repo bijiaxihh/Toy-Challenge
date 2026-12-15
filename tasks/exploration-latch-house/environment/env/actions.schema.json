@@ -1,0 +1,155 @@
+{
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "look"
+        },
+        "azimuth": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "elevation": {
+          "type": "number",
+          "minimum": -10,
+          "maximum": 85
+        },
+        "distance": {
+          "type": "number",
+          "minimum": 180,
+          "maximum": 700
+        },
+        "height": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 160
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "door"
+        },
+        "part": {
+          "enum": [
+            "main",
+            "side"
+          ]
+        },
+        "degrees": {
+          "type": "number",
+          "minimum": -120,
+          "maximum": 120
+        }
+      },
+      "required": [
+        "action",
+        "part",
+        "degrees"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "slide"
+        },
+        "part": {
+          "enum": [
+            "blue",
+            "green",
+            "bar"
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "minimum": -120,
+          "maximum": 120
+        }
+      },
+      "required": [
+        "action",
+        "part",
+        "amount"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "grasp"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "move"
+        },
+        "dx": {
+          "type": "number",
+          "minimum": -250,
+          "maximum": 250
+        },
+        "dy": {
+          "type": "number",
+          "minimum": -200,
+          "maximum": 200
+        },
+        "dz": {
+          "type": "number",
+          "minimum": -250,
+          "maximum": 250
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "release"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "wait"
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 30
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "type": "object",
+  "oneOf": [
+    {
+      "properties": {
+        "action": {
+          "const": "tap"
+        },
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "action",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "button"
+        },
+        "button": {
+          "type": "string",
+          "enum": [
+            "on_mute",
+            "select_view",
+            "start",
+            "see_thru",
+            "scramble"
+          ]
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "hold",
+            "release",
+            "tap"
+          ]
+        }
+      },
+      "required": [
+        "action",
+        "button",
+        "operation"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "wait"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

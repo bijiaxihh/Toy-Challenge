@@ -1,0 +1,244 @@
+{
+  "id": "spatial-avoidance-4m-buzz-wire-three-plane",
+  "design_revision": "D3",
+  "identity": "4M 00-03232 native player-bent configuration, disclosed engineering approximation; not the old PDF course or a manufacturer illustrated course",
+  "units": "mm",
+  "axes": {
+    "x": "right",
+    "y": "up",
+    "z": "towards initial front camera"
+  },
+  "route": {
+    "vertices": [
+      [
+        -75,
+        30,
+        0
+      ],
+      [
+        -75,
+        95,
+        0
+      ],
+      [
+        -20,
+        95,
+        -40
+      ],
+      [
+        -20,
+        50,
+        -40
+      ],
+      [
+        40,
+        50,
+        40
+      ],
+      [
+        75,
+        30,
+        0
+      ]
+    ],
+    "bend_centerline_radius": 10,
+    "metal_radius": 0.5,
+    "rounding": "Tangent circular fillet in each pair of adjoining legs' plane; radius 10 mm, no hidden knots or extra obstacles",
+    "start": [
+      -75,
+      30,
+      0
+    ],
+    "finish": [
+      75,
+      30,
+      0
+    ],
+    "below_course_connections": [
+      [
+        [
+          -75,
+          20,
+          0
+        ],
+        [
+          -75,
+          30,
+          0
+        ]
+      ],
+      [
+        [
+          75,
+          30,
+          0
+        ],
+        [
+          75,
+          20,
+          0
+        ]
+      ]
+    ]
+  },
+  "wand": {
+    "local_origin": "centre of ring",
+    "ring_plane": "XY",
+    "ring_centerline_radius": 10,
+    "ring_metal_radius": 0.5,
+    "ring_present_angles_degrees": [
+      -30,
+      270
+    ],
+    "gap_direction": "local angle 300 degrees; gap between the free arc end at -30 degrees and the shaft-connected arc end at 270 degrees",
+    "gap_clear_tip_distance": 9,
+    "shaft": {
+      "a": [
+        0,
+        -10,
+        0
+      ],
+      "b": [
+        0,
+        -150,
+        0
+      ],
+      "metal_radius": 0.5
+    },
+    "connection_hook": {
+      "vertices": [
+        [
+          0,
+          -150,
+          0
+        ],
+        [
+          3,
+          -150,
+          0
+        ],
+        [
+          3,
+          -145,
+          0
+        ]
+      ],
+      "metal_radius": 0.5,
+      "metal_length": 8,
+      "note": "Continuous 3 mm then 5 mm handle-side return, fully inside native insulating plastic. Source approximate20cm permits this explicitly approximated return."
+    },
+    "handle": {
+      "a": [
+        0,
+        -100,
+        0
+      ],
+      "b": [
+        0,
+        -150,
+        0
+      ],
+      "radius": 6,
+      "material": "insulating plastic"
+    },
+    "default_grip": [
+      0,
+      -125,
+      0
+    ],
+    "initial_ring_center": [
+      -75,
+      30,
+      0
+    ],
+    "initial_rotation_world_x_degrees": -90,
+    "initial_hand": "right, already visibly holding the handle at reset",
+    "metal_length": 200.3598775598299,
+    "arc_free_end": [
+      8.660254037844386,
+      -5,
+      0
+    ],
+    "arc_shaft_end": [
+      0,
+      -10,
+      0
+    ],
+    "continuous_metal_order": "free ring end (-30 degrees) -> CCW300-degree arc -> arc end(270 degrees) ->140mm shaft ->3mm lateral bend ->5mm return ->insulated lead terminal"
+  },
+  "native_support": {
+    "platform": {
+      "center": [
+        0,
+        5,
+        0
+      ],
+      "half_extents": [
+        90,
+        5,
+        65
+      ],
+      "material": "insulating plastic"
+    },
+    "mounting_posts": [
+      {
+        "center": [
+          -75,
+          18,
+          0
+        ],
+        "radius": 4,
+        "height": 16
+      },
+      {
+        "center": [
+          75,
+          18,
+          0
+        ],
+        "radius": 4,
+        "height": 16
+      }
+    ],
+    "battery_box": {
+      "center": [
+        0,
+        17.5,
+        25
+      ],
+      "half_extents": [
+        26,
+        7.5,
+        13
+      ]
+    },
+    "buzzer": {
+      "center": [
+        -50,
+        16,
+        25
+      ],
+      "radius": 10,
+      "height": 12
+    },
+    "table_top_y": 0
+  },
+  "insulated_lead": {
+    "length": 350,
+    "base_attachment": [
+      -25,
+      18,
+      25
+    ],
+    "wand_attachment": [
+      3,
+      -145,
+      0
+    ],
+    "approximation": "Low-mass slack insulated lead; visible drape and native finite reach. Detailed cable wrapping, tension dynamics and electrical internals outside this clean-traversal fragment. Reach cannot pull or align the wand. Final geometry must verify sufficient native slack over the actual public reference."
+  },
+  "provenance": {
+    "manufacturer_values": "about 150 mm horizontal span; about 200 mm metal wire for wand; leave an insertion gap; source age 8+",
+    "author_values": "Every vertex, bend radius, wire gauge, ring/gap dimensions, shaft/handle dimensions, platform/peg/box dimensions, start held pose, and 350 mm lead length are disclosed configuration/engineering choices, not manufacturer CAD or historical source measurements."
+  }
+}

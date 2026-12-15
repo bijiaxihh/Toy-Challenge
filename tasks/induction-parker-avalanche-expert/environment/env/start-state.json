@@ -1,0 +1,48 @@
+{
+  "time": 51.99999999995677,
+  "acc": -4.965011691712706e-13,
+  "nextId": 51,
+  "ballMeta": [
+    {
+      "id": 44,
+      "color": "G",
+      "collected": false,
+      "handle": 8.7001827441e-313
+    },
+    {
+      "id": 48,
+      "color": "Y",
+      "collected": false,
+      "handle": 9.5489810603e-313
+    },
+    {
+      "id": 49,
+      "color": "Y",
+      "collected": false,
+      "handle": 9.5489810604e-313
+    },
+    {
+      "id": 50,
+      "color": "G",
+      "collected": false,
+      "handle": 9.54898106043e-313
+    }
+  ],
+  "gateHandles": [
+    5e-324,
+    1e-323,
+    1.5e-323,
+    2e-323,
+    2.5e-323,
+    3e-323,
+    3.5e-323,
+    4e-323,
+    4.4e-323,
+    5e-323,
+    5.4e-323,
+    6e-323,
+    6.4e-323,
+    7e-323
+  ],
+  "fixedHandle": 0
+}

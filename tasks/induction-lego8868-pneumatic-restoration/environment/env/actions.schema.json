@@ -1,0 +1,339 @@
+{
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "wait"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "motor"
+        },
+        "on": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "on"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "hand"
+        },
+        "hand": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ]
+        }
+      },
+      "required": [
+        "action",
+        "hand"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "release"
+        },
+        "hand": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ]
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "look"
+        },
+        "view": {
+          "type": "string",
+          "enum": [
+            "overview",
+            "front",
+            "rear"
+          ]
+        },
+        "azimuth": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "elevation": {
+          "type": "number",
+          "minimum": -80,
+          "maximum": 85
+        },
+        "distance": {
+          "type": "number",
+          "minimum": 0.12,
+          "maximum": 1.4
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "pull"
+        },
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "hand": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ]
+        }
+      },
+      "required": [
+        "action",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "plug"
+        },
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "hand": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ]
+        }
+      },
+      "required": [
+        "action",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "grasp"
+        },
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "hand": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ]
+        }
+      },
+      "required": [
+        "action",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "handle"
+        },
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "hand": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "degrees": {
+          "type": "number",
+          "minimum": -28,
+          "maximum": 28
+        }
+      },
+      "required": [
+        "action",
+        "x",
+        "y",
+        "degrees"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "swivel"
+        },
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "hand": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "degrees": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      },
+      "required": [
+        "action",
+        "x",
+        "y",
+        "degrees"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "move"
+        },
+        "hand": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "right": {
+          "type": "number",
+          "minimum": -0.15,
+          "maximum": 0.15
+        },
+        "up": {
+          "type": "number",
+          "minimum": -0.15,
+          "maximum": 0.15
+        },
+        "forward": {
+          "type": "number",
+          "minimum": -0.15,
+          "maximum": 0.15
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "rotate"
+        },
+        "axis": {
+          "enum": [
+            "x",
+            "y",
+            "z"
+          ]
+        },
+        "degrees": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "hand": {
+          "enum": [
+            "left",
+            "right"
+          ]
+        }
+      },
+      "required": [
+        "action",
+        "axis",
+        "degrees"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

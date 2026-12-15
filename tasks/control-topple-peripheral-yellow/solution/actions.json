@@ -1,0 +1,16 @@
+[
+  {
+    "action": "move",
+    "away": 3,
+    "right": 1,
+    "lift": -2,
+    "duration": 0.8
+  },
+  {
+    "action": "release"
+  },
+  {
+    "action": "wait",
+    "duration": 3
+  }
+]

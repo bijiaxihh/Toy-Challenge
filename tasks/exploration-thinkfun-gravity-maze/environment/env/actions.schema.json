@@ -1,0 +1,142 @@
+{
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "pick"
+        },
+        "piece": {
+          "type": "string",
+          "enum": [
+            "green",
+            "purple"
+          ]
+        }
+      },
+      "required": [
+        "action",
+        "piece"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "turn"
+        },
+        "axis": {
+          "type": "string",
+          "enum": [
+            "x",
+            "y",
+            "z"
+          ]
+        },
+        "turns": {
+          "type": "integer",
+          "enum": [
+            -2,
+            -1,
+            1,
+            2
+          ]
+        }
+      },
+      "required": [
+        "action",
+        "axis",
+        "turns"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "place"
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "row": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        }
+      },
+      "required": [
+        "action",
+        "column",
+        "row"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "look"
+        },
+        "azimuth": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "elevation": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 88
+        },
+        "distance": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 0.85
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "rack"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "launch"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "wait"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

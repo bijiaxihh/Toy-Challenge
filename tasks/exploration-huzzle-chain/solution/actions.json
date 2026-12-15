@@ -1,0 +1,52 @@
+[
+  {
+    "action": "look",
+    "horizontal": -60,
+    "vertical": 10,
+    "zoom": 40
+  },
+  {
+    "action": "move",
+    "hand": "left",
+    "away": -6,
+    "duration": 1
+  },
+  {
+    "action": "look",
+    "horizontal": 60,
+    "vertical": -10
+  },
+  {
+    "action": "move",
+    "hand": "right",
+    "right": 11,
+    "duration": 1
+  },
+  {
+    "action": "rotate",
+    "hand": "right",
+    "roll": 45,
+    "duration": 1
+  },
+  {
+    "action": "move",
+    "hand": "right",
+    "lift": 27,
+    "duration": 2
+  },
+  {
+    "action": "move",
+    "hand": "right",
+    "right": -65,
+    "lift": -35,
+    "duration": 2
+  },
+  {
+    "action": "release",
+    "hand": "right"
+  },
+  {
+    "action": "release",
+    "hand": "left"
+  }
+]

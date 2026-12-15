@@ -1,0 +1,21 @@
+# Task: Fat Brain Swingin’ Shoes · Ring twice as the target changes
+
+Make **two ringers with the two orange horseshoes**: each open U must surround the swinging pole and remain supported by a blue platform, directly or on another supported shoe, after both releases. Three preceding ordinary green tosses have set the target in motion; their shoes remain where those tosses left them. A green player takes one further turn between your two tosses.
+
+This is a standardized-gesture adaptation of Swingin’ Shoes. You choose when to start each fixed throwing gesture. Its strength, direction and release point are fixed; it does not track the pole. The hand initially holds the first orange shoe. The second orange shoe is on the floor beside the standing position.
+
+- `{"action":"toss"}` starts the forward-and-upward arm motion, then releases the shoe with its actual velocity. The shoe flies freely under gravity. The target keeps moving throughout the arm motion and flight. Both orange throws use the same gesture.
+- After the first release, `{"action":"load"}` picks up the remaining orange shoe and brings it to the same throwing position. This ordinary pickup takes 1.5 seconds. The target and all released shoes keep moving during pickup. Wait for the hand to return before starting the second toss.
+- `{"noop":true}` waits. Every action advances exactly 0.25 seconds; thinking and network time do not advance the scene.
+- `look` changes the view: `horizontal` and `vertical` are angle increments in degrees; `zoom` is a distance increment in millimetres, positive toward the toy and negative away. `front` restores the initial view.
+
+After the second throw, wait to see whether both orange shoes remain ringers. A shoe sitting on a platform without surrounding the pole does not count. `reset` starts again from the same initial scene within the shared 40-step budget.
+
+## Action schema (one action)
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "anyOf": [{"allOf": [{"$id": "urn:toychest:package-action-schema", "oneOf": [{"additionalProperties": false, "properties": {"action": {"enum": ["toss", "front", "load"]}}, "required": ["action"], "type": "object"}, {"additionalProperties": false, "properties": {"action": {"const": "look"}, "horizontal": {"description": "Change horizontal viewing angle in degrees.", "type": "number"}, "vertical": {"description": "Change vertical viewing angle in degrees.", "type": "number"}, "zoom": {"description": "Millimetres closer to the toy; negative moves farther away.", "type": "number"}}, "required": ["action"], "type": "object"}]}, {"not": {"anyOf": [{"properties": {"action": {"const": "reset"}}, "required": ["action"], "type": "object"}, {"required": ["noop"], "type": "object"}]}}]}, {"additionalProperties": false, "description": "Restart the same seeded scene; costs one action, preserves history and remaining budgets.", "properties": {"action": {"const": "reset"}}, "required": ["action"], "type": "object"}, {"additionalProperties": false, "description": "Keep the current controls and advance exactly one fixed observation interval.", "properties": {"noop": {"const": true}}, "required": ["noop"], "type": "object"}]}
+
+## Budget
+40 steps (replies) at most. Manual resets never replenish the budget.
+Clock: fixed, interval 0.25 s.
+Reply with exactly one action per observation. Simulation time is paused while you think and while requests are in transit or retried. After your action is submitted, the scene advances 0.25 simulated seconds before the next observation, even if the action is still busy or is rejected by the toy. Use {"noop":true} to keep the current controls and advance the same interval. Reset returns to the initial scene at time zero. Unparseable replies and actions that fail the schema do not reach the toy and do not advance time; they still cost budget.
+When the decision/action budget is exhausted, no further commands or model replies are allowed. Existing controls and grips remain unchanged while the host advances the scene in 0.25-second intervals for up to 30 additional simulated seconds, stopping at task success or failure. This passive outcome settlement does not consume steps or actions and never releases, stops, retrieves, or resets anything for you.

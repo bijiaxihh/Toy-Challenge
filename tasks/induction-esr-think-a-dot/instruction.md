@@ -1,0 +1,16 @@
+# Task: Think-a-Dot · Three-colour study
+
+Match all eight windows to the coloured dots on the printed study card. This is a three-colour research version of Think-a-Dot. Let the marble finish returning after the last drop.
+
+Drag the visible marble from its current position to an opening on top of the toy, then release it. Each `drag` is one continuous drag-and-release gesture. Coordinates are fractions of the image, from the top-left corner. The marble takes time to travel; `wait` lets motion continue.
+
+You may tilt the case left or right and return it upright. A positive `degrees` value leans the top to the left; a negative value leans it to the right; zero stands it upright. You can also drag a loose marble back from the tabletop. Motion continues for 0.25 seconds after every action.
+
+## Action schema (one action)
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "anyOf": [{"allOf": [{"$id": "urn:toychest:package-action-schema", "oneOf": [{"additionalProperties": false, "properties": {"action": {"const": "drag"}, "from_x": {"maximum": 1, "minimum": 0, "type": "number"}, "from_y": {"maximum": 1, "minimum": 0, "type": "number"}, "to_x": {"maximum": 1, "minimum": 0, "type": "number"}, "to_y": {"maximum": 1, "minimum": 0, "type": "number"}}, "required": ["action", "from_x", "from_y", "to_x", "to_y"]}, {"additionalProperties": false, "properties": {"action": {"const": "tilt"}, "degrees": {"maximum": 100, "minimum": -100, "type": "number"}}, "required": ["action", "degrees"]}, {"additionalProperties": false, "properties": {"action": {"const": "wait"}}, "required": ["action"]}], "type": "object"}, {"not": {"anyOf": [{"properties": {"action": {"const": "reset"}}, "required": ["action"], "type": "object"}, {"required": ["noop"], "type": "object"}]}}]}, {"additionalProperties": false, "description": "Restart the same seeded scene; costs one action, preserves history and remaining budgets.", "properties": {"action": {"const": "reset"}}, "required": ["action"], "type": "object"}, {"additionalProperties": false, "description": "Keep the current controls and advance exactly one fixed observation interval.", "properties": {"noop": {"const": true}}, "required": ["noop"], "type": "object"}]}
+
+## Budget
+40 steps (replies) at most, shared across resets after a failure.
+Clock: fixed, interval 0.25 s.
+Reply with exactly one action per observation. Simulation time is paused while you think and while requests are in transit or retried. After your action is submitted, the scene advances 0.25 simulated seconds before the next observation, even if the action is still busy or is rejected by the toy. Use {"noop":true} to keep the current controls and advance the same interval. Reset returns to the initial scene at time zero. Unparseable replies and actions that fail the schema do not reach the toy and do not advance time; they still cost budget.
+When the decision/action budget is exhausted, no further commands or model replies are allowed. Existing controls and grips remain unchanged while the host advances the scene in 0.25-second intervals for up to 30 additional simulated seconds, stopping at task success or failure. This passive outcome settlement does not consume steps or actions and never releases, stops, retrieves, or resets anything for you.

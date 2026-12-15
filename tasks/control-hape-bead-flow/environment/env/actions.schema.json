@@ -1,0 +1,1 @@
+{"oneOf":[{"type":"object","properties":{"action":{"const":"tilt"},"angle":{"type":"number","minimum":-3600,"maximum":3600}},"required":["action","angle"],"additionalProperties":false},{"type":"object","properties":{"action":{"const":"hold"}},"required":["action"],"additionalProperties":false}]}

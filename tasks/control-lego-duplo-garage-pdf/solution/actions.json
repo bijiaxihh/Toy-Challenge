@@ -1,0 +1,84 @@
+[
+  {
+    "action": "pick",
+    "x": 420.4,
+    "y": 497.59,
+    "hand": "right"
+  },
+  {
+    "action": "move",
+    "lift": 125,
+    "duration": 0.8
+  },
+  {
+    "action": "move",
+    "right": 0,
+    "away": 110,
+    "yaw": 0,
+    "duration": 1.2
+  },
+  {
+    "action": "move",
+    "lift": -48.48,
+    "duration": 0.8
+  },
+  {
+    "action": "release"
+  },
+  {
+    "action": "pick",
+    "x": 586.07,
+    "y": 317.26,
+    "hand": "right"
+  },
+  {
+    "action": "move",
+    "lift": 125.0,
+    "duration": 0.8
+  },
+  {
+    "action": "move",
+    "right": -79.0,
+    "away": -80.0,
+    "yaw": 180,
+    "duration": 1.2
+  },
+  {
+    "action": "move",
+    "lift": -38.88,
+    "duration": 0.8
+  },
+  {
+    "action": "release"
+  },
+  {
+    "action": "look",
+    "horizontal": 70
+  },
+  {
+    "action": "pick",
+    "x": 587.5,
+    "y": 318.57,
+    "hand": "right"
+  },
+  {
+    "action": "move",
+    "lift": 125.0,
+    "duration": 0.8
+  },
+  {
+    "action": "move",
+    "right": 79,
+    "away": -80,
+    "yaw": 180,
+    "duration": 1.2
+  },
+  {
+    "action": "move",
+    "lift": -38.88,
+    "duration": 0.8
+  },
+  {
+    "action": "release"
+  }
+]

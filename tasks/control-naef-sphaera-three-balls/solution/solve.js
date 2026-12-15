@@ -1,0 +1,2 @@
+const actions=[{"action":"tilt","pitch":-0.6,"roll":0.35,"duration":1},{"action":"tilt","pitch":-0.6,"roll":-4,"duration":0.1},{"action":"wait","duration":0.15},{"action":"tilt","pitch":-0.6,"roll":-1,"duration":0.5},{"action":"wait","duration":0.15},{"action":"tilt","pitch":-3,"roll":3,"duration":0.1},{"action":"wait","duration":3.15}];
+export default {next(snapshot,{step}) {return actions[step-1] ?? null;}};

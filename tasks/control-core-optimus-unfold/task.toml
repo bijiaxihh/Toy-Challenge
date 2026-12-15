@@ -1,0 +1,44 @@
+version = "1.0"
+
+[task]
+name = "arkevo/control-core-optimus-unfold"
+authors = [{ name = "Tongxu Luo" }, { name = "Jiaxi Bi" }, { name = "Zilong Huang" }, { name = "Yuxuan Cheng" }, { name = "Chenglong Shi" }, { name = "Yuxin Chen" }, { name = "Yi Zhang" }, { name = "Minghao Wu" }, { name = "Longtai Xie" }, { name = "Fei Xiong" }, { name = "Benyou Wang" }, { name = "Zhengyang Tang" }, { name = "Qi Gu" }]
+description = "Restore the complete robot form"
+keywords = ["toy-challenge", "exploration", "action-clock", "visual-agent"]
+
+[metadata]
+original_task_id = "control-core-optimus-unfold"
+original_version = "0.1.1-facing-judge"
+ability = "exploration"
+dimension = "spatial"
+clock = "action"
+interval = 0.1
+step_budget = 40
+action_budget = -1
+reset_on_failure = true
+settlement_seconds = 30
+toy = "Photo-based Core Optimus Prime articulation reconstruction; Hasbro F3508 official instructions and BWTF F0662 review, nominal 8+ product family"
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier"]
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "shared"
+user = "root"
+env = { TOY_VERIFIER_TOKEN = "toy-challenge-verifier-secret" }
+
+[solution]
+env = { TOY_ORACLE_TOKEN = "toy-challenge-oracle-secret" }
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+docker_image = "ghcr.io/bijiaxihh/toy-challenge-runtime:v1"
+workdir = "/workspace"
+env = { TOY_TASK_ID = "current", TOY_SIM_URL = "http://127.0.0.1:8000", TOY_TASK_META = "{\"id\":\"control-core-optimus-unfold\",\"version\":\"0.1.1-facing-judge\",\"title\":\"Restore the complete robot form\",\"ability\":\"exploration\",\"dimension\":\"spatial\",\"clock\":\"action\",\"clocks\":[\"action\"],\"interval\":0.1,\"step_budget\":40,\"action_budget\":-1,\"attempts\":1,\"reset_on_failure\":true,\"settlement_seconds\":30.0}" }
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240

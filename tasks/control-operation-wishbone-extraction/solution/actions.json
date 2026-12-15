@@ -1,0 +1,66 @@
+[
+  {
+    "action": "pick"
+  },
+  {
+    "action": "move",
+    "lift": 110
+  },
+  {
+    "action": "rotate",
+    "pitch": -86
+  },
+  {
+    "action": "move",
+    "right": -154,
+    "away": 149
+  },
+  {
+    "action": "squeeze",
+    "force": 0.01
+  },
+  {
+    "action": "move",
+    "lift": -45
+  },
+  {
+    "action": "squeeze",
+    "force": 0.25
+  },
+  {
+    "action": "move",
+    "lift": 65,
+    "duration": 3
+  },
+  {
+    "action": "move",
+    "right": 160
+  },
+  {
+    "action": "move",
+    "lift": -78
+  },
+  {
+    "action": "squeeze",
+    "force": 0
+  },
+  {
+    "action": "move",
+    "lift": 25
+  },
+  {
+    "action": "move",
+    "away": 60
+  },
+  {
+    "action": "rotate",
+    "pitch": 90
+  },
+  {
+    "action": "move",
+    "lift": -80
+  },
+  {
+    "action": "release"
+  }
+]

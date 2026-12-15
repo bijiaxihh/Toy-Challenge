@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "grasp"
+        },
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "lift": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 250,
+          "default": 40
+        },
+        "group": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "action",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "place"
+        },
+        "yaw": {
+          "type": "number",
+          "description": "Relative degrees about world Y; omitted means no turn."
+        },
+        "pitch": {
+          "type": "number",
+          "description": "Relative degrees about world X; omitted means no turn."
+        },
+        "roll": {
+          "type": "number",
+          "description": "Relative degrees about world Z; omitted means no turn."
+        },
+        "right": {
+          "type": "number",
+          "description": "Relative millimetres along world +X."
+        },
+        "lift": {
+          "type": "number",
+          "description": "Relative millimetres upward, world +Y."
+        },
+        "away": {
+          "type": "number",
+          "description": "Relative millimetres toward the azimuth-0 front side of the board, world -Z."
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "move"
+        },
+        "yaw": {
+          "type": "number",
+          "description": "Relative degrees about world Y; omitted means no turn."
+        },
+        "pitch": {
+          "type": "number",
+          "description": "Relative degrees about world X; omitted means no turn."
+        },
+        "roll": {
+          "type": "number",
+          "description": "Relative degrees about world Z; omitted means no turn."
+        },
+        "right": {
+          "type": "number",
+          "description": "Relative millimetres along world +X."
+        },
+        "lift": {
+          "type": "number",
+          "description": "Relative millimetres upward, world +Y."
+        },
+        "away": {
+          "type": "number",
+          "description": "Relative millimetres toward the azimuth-0 front side of the board, world -Z."
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "release"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "look"
+        },
+        "azimuth": {
+          "type": "number"
+        },
+        "elevation": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 90
+        }
+      },
+      "required": [
+        "action",
+        "azimuth",
+        "elevation"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "wait"
+        },
+        "seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 30
+        }
+      },
+      "required": [
+        "action",
+        "seconds"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

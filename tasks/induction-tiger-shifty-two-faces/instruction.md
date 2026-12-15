@@ -1,0 +1,25 @@
+# Task: Tiger Shifty · Match both faces
+
+Match both target patterns for **puzzle 21** on this Tiger Shifty. The device starts in puzzle 21. You can inspect the target patterns with its native SELECT / VIEW button. Changing to another puzzle or winning another game does not complete this goal.
+
+Tap a square on the 5 × 5 panel, then tap its destination in the same row or column. The first square blinks while selected. One `tap` is one screen-coordinate press; `x` and `y` are normalized image coordinates. The second tap sets the direction and distance, up to four squares. Tapping the selected square again cancels it; a diagonal second tap selects that square instead. These are input-selection conventions of this reconstruction. You may continue operating while looking through the panel with SEE THRU; coordinates continue to refer to the same physical panel.
+
+The five buttons are:
+- **ON / MUTE:** switch on if asleep; otherwise mute or unmute sound. The device sleeps after three minutes of simulated inactivity.
+- **SELECT / VIEW:** a tap previews this puzzle’s front target, then its back target, then returns to play. In this reconstruction each target stays for half a second. Use `wait` to observe the sequence. To select a different native puzzle, hold SELECT / VIEW and tap a grid square, numbered 1–25 in reading order, then release. This changes the puzzle; START begins it.
+- **START:** restore the selected puzzle’s original starting board and clear its move counter. This is ordinary recovery within the same shared reply budget.
+- **SEE THRU:** hold to view the current back through the front; release to return. This reconstruction uses hold/release, with normal panel controls still available.
+- **SCRAMBLE:** hold to mix the board and release to stop. This selects the native scramble game, whose goal is the starting arrangement. You can return to puzzle 21 using SELECT / VIEW and START.
+
+Use `button` with `hold`, `release`, or `tap`. A tap is a short press. Browser presses and releases use the same controls. The device’s own small display shows its move count; during target preview it shows the saved best count, initially zero. It is not the shared reply budget.
+
+Time advances by 0.25 seconds after each action and remains paused while you think. Previews and selection blinking continue during those intervals. Framework `reset` restores the initial scene using the remaining shared reply budget. The target-preview durations and held SEE THRU behavior are disclosed interface reconstructions; they do not change the puzzle patterns or panel response.
+
+## Action schema (one action)
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "anyOf": [{"allOf": [{"$id": "urn:toychest:package-action-schema", "oneOf": [{"additionalProperties": false, "properties": {"action": {"const": "tap"}, "x": {"maximum": 1, "minimum": 0, "type": "number"}, "y": {"maximum": 1, "minimum": 0, "type": "number"}}, "required": ["action", "x", "y"]}, {"additionalProperties": false, "properties": {"action": {"const": "button"}, "button": {"enum": ["on_mute", "select_view", "start", "see_thru", "scramble"], "type": "string"}, "operation": {"enum": ["hold", "release", "tap"], "type": "string"}}, "required": ["action", "button", "operation"]}, {"additionalProperties": false, "properties": {"action": {"const": "wait"}}, "required": ["action"]}], "type": "object"}, {"not": {"anyOf": [{"properties": {"action": {"const": "reset"}}, "required": ["action"], "type": "object"}, {"required": ["noop"], "type": "object"}]}}]}, {"additionalProperties": false, "description": "Restart the same seeded scene; costs one action, preserves history and remaining budgets.", "properties": {"action": {"const": "reset"}}, "required": ["action"], "type": "object"}, {"additionalProperties": false, "description": "Keep the current controls and advance exactly one fixed observation interval.", "properties": {"noop": {"const": true}}, "required": ["noop"], "type": "object"}]}
+
+## Budget
+40 steps (replies) at most, shared across resets after a failure.
+Clock: fixed, interval 0.25 s.
+Reply with exactly one action per observation. Simulation time is paused while you think and while requests are in transit or retried. After your action is submitted, the scene advances 0.25 simulated seconds before the next observation, even if the action is still busy or is rejected by the toy. Use {"noop":true} to keep the current controls and advance the same interval. Reset returns to the initial scene at time zero. Unparseable replies and actions that fail the schema do not reach the toy and do not advance time; they still cost budget.
+When the decision/action budget is exhausted, no further commands or model replies are allowed. Existing controls and grips remain unchanged while the host advances the scene in 0.25-second intervals for up to 30 additional simulated seconds, stopping at task success or failure. This passive outcome settlement does not consume steps or actions and never releases, stops, retrieves, or resets anything for you.

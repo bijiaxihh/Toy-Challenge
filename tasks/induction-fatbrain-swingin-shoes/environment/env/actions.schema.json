@@ -1,0 +1,44 @@
+{
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "enum": [
+            "toss",
+            "front",
+            "load"
+          ]
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "look"
+        },
+        "horizontal": {
+          "type": "number",
+          "description": "Change horizontal viewing angle in degrees."
+        },
+        "vertical": {
+          "type": "number",
+          "description": "Change vertical viewing angle in degrees."
+        },
+        "zoom": {
+          "type": "number",
+          "description": "Millimetres closer to the toy; negative moves farther away."
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

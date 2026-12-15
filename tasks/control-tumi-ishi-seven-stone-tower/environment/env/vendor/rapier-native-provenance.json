@@ -1,0 +1,17 @@
+{
+  "rapier_js": "0.19.3",
+  "rapier": "0.30.1",
+  "parry": "0.25.3",
+  "wasm_bindgen": "0.2.100",
+  "rustc": "1.99.1",
+  "target": "wasm32-unknown-unknown",
+  "geometry": "Original complete single convex solid per stone; no compound decomposition.",
+  "change": "Preserve complete polygonal support faces and original vertex/edge IDs in contact feature generation and clipping.",
+  "original_wasm_sha256": "1ce1c8c4036b4dcd3bde86c6efdb0f270cf5e274979b1de6ab8052947ef166c5",
+  "patch_sha256": "fd7ebae5d9c5ca8086c562db2585a19812275db0ee4985086280fec7e2385d42",
+  "module_sha256": "906330504ed23969bef97888b893465129f3eaed5e3ede34295aae28e8fc2a42",
+  "source_archive": "https://github.com/dimforge/rapier.js/archive/refs/tags/v0.19.3.tar.gz",
+  "parry_archive": "https://crates.io/api/v1/crates/parry3d/0.25.3/download",
+  "build_evidence": "docs/task-development/tumi-ishi-continuation-xxl-20261024/native-build",
+  "baseline_check": "Exact equality against original vendor for native initial mass properties, initial 3-second settling, and all sampled contact/state data in an isolated tail-pose diagnosis. Not an ordinary reference trial."
+}

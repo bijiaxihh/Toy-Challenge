@@ -1,0 +1,94 @@
+[
+  {
+    "action": "grasp_handle",
+    "handle": "left"
+  },
+  {
+    "action": "grasp_handle",
+    "handle": "right"
+  },
+  {
+    "action": "move_handles",
+    "left_mm": -61.89,
+    "right_mm": 61.89,
+    "duration_s": 0.15
+  },
+  {
+    "action": "wait",
+    "seconds": 0.2
+  },
+  {
+    "action": "move_handles",
+    "left_mm": 14.6,
+    "right_mm": -14.6,
+    "duration_s": 0.1
+  },
+  {
+    "action": "move_handles",
+    "left_mm": 15.7,
+    "right_mm": -15.7,
+    "duration_s": 0.04
+  },
+  {
+    "action": "move_handles",
+    "left_mm": 17.682135396113026,
+    "right_mm": -17.68233420355193,
+    "duration_s": 0.15
+  },
+  {
+    "action": "move_handles",
+    "left_mm": 7.889075498463789,
+    "right_mm": -7.889626280727853,
+    "duration_s": 0.15
+  },
+  {
+    "action": "move_handles",
+    "left_mm": 5.035061051731759,
+    "right_mm": -5.035664975586638,
+    "duration_s": 0.15
+  },
+  {
+    "action": "move_handles",
+    "left_mm": 3.985482348724396,
+    "right_mm": -3.985276204079355,
+    "duration_s": 0.15
+  },
+  {
+    "action": "move_handles",
+    "left_mm": 3.761415454702867,
+    "right_mm": -3.7599461756687518,
+    "duration_s": 0.15
+  },
+  {
+    "action": "move_handles",
+    "left_mm": 4.125942504035493,
+    "right_mm": -4.126926266235106,
+    "duration_s": 0.15
+  },
+  {
+    "action": "move_handles",
+    "left_mm": 5.67,
+    "right_mm": -5.67,
+    "duration_s": 0.9
+  },
+  {
+    "action": "move_handles",
+    "left_mm": 5.0,
+    "right_mm": -5.0,
+    "duration_s": 0.2
+  },
+  {
+    "action": "wait",
+    "seconds": 0.4
+  },
+  {
+    "action": "move_handles",
+    "left_mm": -15,
+    "right_mm": 15,
+    "duration_s": 0.1
+  },
+  {
+    "action": "wait",
+    "seconds": 15
+  }
+]

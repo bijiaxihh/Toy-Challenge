@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "action": {"const": "move"},
+        "x": {"type": "number", "minimum": -185, "maximum": 185, "description": "Absolute rod-tip x in millimetres."},
+        "y": {"type": "number", "minimum": 65, "maximum": 210, "description": "Absolute rod-tip height above the table in millimetres."},
+        "z": {"type": "number", "minimum": -185, "maximum": 185, "description": "Absolute rod-tip z in millimetres."}
+      },
+      "required": ["action"],
+      "anyOf": [{"required": ["x"]}, {"required": ["y"]}, {"required": ["z"]}],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {"const": "look"},
+        "horizontal": {"type": "number", "description": "Horizontal camera rotation in degrees."},
+        "vertical": {"type": "number", "description": "Vertical camera rotation in degrees."},
+        "zoom": {"type": "number", "description": "Camera displacement toward the toy in millimetres."}
+      },
+      "required": ["action"],
+      "anyOf": [{"required": ["horizontal"]}, {"required": ["vertical"]}, {"required": ["zoom"]}],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {"action": {"const": "front"}},
+      "required": ["action"],
+      "additionalProperties": false
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "1": [
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "action": "tilt",
+      "angle": 120
+    },
+    {
+      "noop": true
+    },
+    {
+      "action": "tilt",
+      "angle": 0
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    }
+  ],
+  "2": [
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "action": "tilt",
+      "angle": 120
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "action": "tilt",
+      "angle": 0
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    }
+  ],
+  "3": [
+    {
+      "action": "tilt",
+      "angle": 90
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "action": "tilt",
+      "angle": 0
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    },
+    {
+      "noop": true
+    }
+  ]
+}

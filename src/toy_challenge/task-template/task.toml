@@ -1,0 +1,43 @@
+version = "1.0"
+
+[task]
+name = "arkevo/{task_id}"
+authors = [{authors_toml}]
+description = {description_toml}
+keywords = [{keywords_toml}]
+
+[metadata]
+original_task_id = {original_task_id_toml}
+original_version = {original_version_toml}
+ability = {ability_toml}
+dimension = {dimension_toml}
+clock = {clock_toml}
+interval = {interval}
+step_budget = {step_budget}
+action_budget = {action_budget}
+reset_on_failure = {reset_on_failure}
+settlement_seconds = {settlement_seconds}
+{optional_metadata_lines}
+[metadata.harbor.lint]
+ignore = ["shared-verifier"]
+
+[verifier]
+timeout_sec = {verifier_timeout}
+environment_mode = "shared"
+user = "root"
+env = {{ TOY_VERIFIER_TOKEN = "{verifier_token}" }}
+
+[solution]
+env = {{ TOY_ORACLE_TOKEN = "{oracle_token}" }}
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+docker_image = {runtime_image_toml}
+workdir = "/workspace"
+env = {{ TOY_TASK_ID = "current", TOY_SIM_URL = "http://127.0.0.1:8000", TOY_TASK_META = {task_meta_toml} }}
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240

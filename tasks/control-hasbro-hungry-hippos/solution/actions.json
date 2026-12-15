@@ -1,0 +1,23 @@
+[
+  {
+    "noop": true
+  },
+  {
+    "noop": true
+  },
+  {
+    "action": "lever",
+    "position": 0.5
+  },
+  {
+    "noop": true
+  },
+  {
+    "action": "lever",
+    "position": 0.9
+  },
+  {
+    "action": "lever",
+    "position": 0
+  }
+]

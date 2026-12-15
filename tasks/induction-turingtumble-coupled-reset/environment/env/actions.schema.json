@@ -1,0 +1,53 @@
+{
+  "type": "object",
+  "properties": {
+    "action": {
+      "enum": [
+        "pick",
+        "place",
+        "turn",
+        "probe",
+        "look",
+        "start",
+        "refill",
+        "park",
+        "wait"
+      ]
+    },
+    "x": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "y": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "yaw": {
+      "type": "number",
+      "minimum": -75,
+      "maximum": 75
+    },
+    "pitch": {
+      "type": "number",
+      "minimum": -45,
+      "maximum": 45
+    },
+    "zoom": {
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": 0.5
+    },
+    "color": {
+      "enum": [
+        "blue",
+        "red"
+      ]
+    }
+  },
+  "required": [
+    "action"
+  ],
+  "additionalProperties": false
+}

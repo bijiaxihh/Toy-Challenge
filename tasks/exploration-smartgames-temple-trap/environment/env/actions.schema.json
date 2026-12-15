@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "slide"
+        },
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Normalized image x of the chosen tile."
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Normalized image y of the chosen tile."
+        }
+      },
+      "required": [
+        "action",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "walk"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "north",
+            "east",
+            "south",
+            "west"
+          ],
+          "description": "Move BOTH explorers one adjacent cell in the fixed board direction. Both face passages must connect at their respective heights."
+        }
+      },
+      "required": [
+        "action",
+        "direction"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "look"
+        },
+        "horizontal": {
+          "type": "number",
+          "description": "Change camera orbit in degrees."
+        },
+        "vertical": {
+          "type": "number",
+          "description": "Change camera elevation in degrees."
+        },
+        "zoom": {
+          "type": "number",
+          "description": "Distance closer in tile-width units."
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "front",
+          "description": "Restore the initial camera without changing which face is up."
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "wait"
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Simulation seconds."
+        }
+      },
+      "required": [
+        "action",
+        "duration"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "flip",
+          "description": "Turn the whole board to view the other face. Both explorers keep their shared cell and their own surface."
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

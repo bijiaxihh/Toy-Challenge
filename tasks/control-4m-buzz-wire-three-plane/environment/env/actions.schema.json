@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Physical requests, no per-action travel, turn or wait cap. Collision can block motion.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "pick"
+        },
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Normalized image x, left=0, right=1."
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Normalized image y, top=0, bottom=1."
+        },
+        "hand": {
+          "type": "string",
+          "enum": [
+            "right",
+            "left"
+          ],
+          "description": "Hand to use. Default is the selected hand, initially right."
+        }
+      },
+      "required": [
+        "action",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "move"
+        },
+        "right": {
+          "type": "number",
+          "description": "Millimetres along world +X; negative is opposite."
+        },
+        "lift": {
+          "type": "number",
+          "description": "Millimetres upward (+Y)."
+        },
+        "away": {
+          "type": "number",
+          "description": "Millimetres along world -Z, away from the initial front view."
+        },
+        "pitch": {
+          "type": "number",
+          "description": "Degrees about world +X."
+        },
+        "yaw": {
+          "type": "number",
+          "description": "Degrees about world +Y."
+        },
+        "roll": {
+          "type": "number",
+          "description": "Degrees about world +Z."
+        },
+        "hand": {
+          "type": "string",
+          "enum": [
+            "right",
+            "left"
+          ],
+          "description": "Hand to use. Default is the selected hand, initially right."
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Simulation seconds for this one continuous motion; default 1."
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "rotate"
+        },
+        "pitch": {
+          "type": "number",
+          "description": "Degrees about world +X."
+        },
+        "yaw": {
+          "type": "number",
+          "description": "Degrees about world +Y."
+        },
+        "roll": {
+          "type": "number",
+          "description": "Degrees about world +Z."
+        },
+        "hand": {
+          "type": "string",
+          "enum": [
+            "right",
+            "left"
+          ],
+          "description": "Hand to use. Default is the selected hand, initially right."
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Simulation seconds for this one continuous motion; default 1."
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "release"
+        },
+        "hand": {
+          "type": "string",
+          "enum": [
+            "right",
+            "left"
+          ],
+          "description": "Hand to use. Default is the selected hand, initially right."
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "hand"
+        },
+        "hand": {
+          "type": "string",
+          "enum": [
+            "right",
+            "left"
+          ],
+          "description": "Hand to use. Default is the selected hand, initially right."
+        }
+      },
+      "required": [
+        "action",
+        "hand"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "wait"
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Simulation seconds."
+        }
+      },
+      "required": [
+        "action",
+        "duration"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "look"
+        },
+        "horizontal": {
+          "type": "number",
+          "description": "Orbit degrees, positive toward world +X."
+        },
+        "vertical": {
+          "type": "number",
+          "description": "Elevation change in degrees."
+        },
+        "zoom": {
+          "type": "number",
+          "description": "Millimetres closer; negative moves farther."
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "front"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

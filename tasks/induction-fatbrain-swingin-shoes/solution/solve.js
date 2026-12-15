@@ -1,0 +1,1 @@
+const actions=await(await fetch(new URL('./actions.json',import.meta.url))).json(); export default {next(s,c){return actions[c.step-1]??null;}};

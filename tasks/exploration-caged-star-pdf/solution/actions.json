@@ -1,0 +1,89 @@
+[
+  {
+    "action": "move",
+    "right": 7.2,
+    "away": -7.8,
+    "pitch": 39.5,
+    "yaw": 40.2,
+    "roll": 14.1,
+    "duration": 3
+  },
+  {
+    "action": "move",
+    "right": -2.0,
+    "away": -11.2,
+    "pitch": -3.5,
+    "yaw": 7.5,
+    "roll": 7.8,
+    "duration": 3
+  },
+  {
+    "action": "move",
+    "away": -1.1,
+    "pitch": -1.8,
+    "yaw": 1.1,
+    "roll": 10.1,
+    "duration": 3
+  },
+  {
+    "action": "move",
+    "right": -0.6,
+    "away": -1.9,
+    "pitch": 0.5,
+    "roll": 2.3,
+    "duration": 3
+  },
+  {
+    "action": "move",
+    "right": -0.6,
+    "away": -1.9,
+    "pitch": 0.5,
+    "roll": 2.3,
+    "duration": 3
+  },
+  {
+    "action": "move",
+    "right": -5.5,
+    "away": -12.6,
+    "pitch": -4.3,
+    "yaw": 0.9,
+    "roll": 11.6,
+    "duration": 3
+  },
+  {
+    "action": "move",
+    "right": -2.8,
+    "away": -5.9,
+    "pitch": 8.0,
+    "yaw": -1.8,
+    "roll": -12.8,
+    "duration": 3
+  },
+  {
+    "action": "move",
+    "right": 1.9,
+    "away": -9.1,
+    "pitch": 2.5,
+    "yaw": 5.3,
+    "roll": -15.4,
+    "duration": 3
+  },
+  {
+    "action": "move",
+    "right": -3.4,
+    "away": -16.3,
+    "pitch": 8.4,
+    "yaw": -21.2,
+    "roll": -21.0,
+    "duration": 3
+  },
+  {
+    "action": "move",
+    "right": 5.8,
+    "away": -32.3,
+    "pitch": -51.9,
+    "yaw": -38.5,
+    "roll": 18.4,
+    "duration": 3
+  }
+]

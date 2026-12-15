@@ -1,0 +1,1 @@
+export default{next(s,c){if(c.step>12)return null;const stage=(c.step-1)%3,o=s.objects[s.cardTarget];if(!o)return null;if(stage===0)return{action:'pick',x:o.pixel.x/960,y:o.pixel.y/720};if(stage===1)return{action:'move',lift:65,duration:1};return{action:'release'};}};

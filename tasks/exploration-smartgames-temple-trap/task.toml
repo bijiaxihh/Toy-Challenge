@@ -1,0 +1,45 @@
+version = "1.0"
+
+[task]
+name = "arkevo/exploration-smartgames-temple-trap"
+authors = [{ name = "Tongxu Luo" }, { name = "Jiaxi Bi" }, { name = "Zilong Huang" }, { name = "Yuxuan Cheng" }, { name = "Chenglong Shi" }, { name = "Yuxin Chen" }, { name = "Yi Zhang" }, { name = "Minghao Wu" }, { name = "Longtai Xie" }, { name = "Fei Xiong" }, { name = "Benyou Wang" }, { name = "Zhengyang Tang" }, { name = "Qi Gu" }]
+description = "Temple Trap · Two explorers, one move"
+keywords = ["toy-challenge", "exploration", "action-clock", "visual-agent"]
+
+[metadata]
+original_task_id = "exploration-smartgames-temple-trap"
+original_version = "0.4.1"
+ability = "exploration"
+dimension = "spatial"
+clock = "action"
+interval = 0.05
+step_budget = 40
+action_budget = -1
+reset_on_failure = true
+settlement_seconds = 30
+toy = "SmartGames Temple Trap SG 437 — synchronized double-sided explorer adaptation"
+source = "Original eight front-face geometries, two levels and stairs follow SG 437. Shared reverse corridors, synchronized explorers, paired exits and pivot frame are research adaptations, not commercial product features. Occupied-piece and lower-floor parking rules apply to both faces. Geometry and hand-guided sliding are engineering approximations."
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier"]
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "shared"
+user = "root"
+env = { TOY_VERIFIER_TOKEN = "toy-challenge-verifier-secret" }
+
+[solution]
+env = { TOY_ORACLE_TOKEN = "toy-challenge-oracle-secret" }
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+docker_image = "ghcr.io/bijiaxihh/toy-challenge-runtime:v1"
+workdir = "/workspace"
+env = { TOY_TASK_ID = "current", TOY_SIM_URL = "http://127.0.0.1:8000", TOY_TASK_META = "{\"id\":\"exploration-smartgames-temple-trap\",\"version\":\"0.4.1\",\"title\":\"Temple Trap · Two explorers, one move\",\"ability\":\"exploration\",\"dimension\":\"spatial\",\"clock\":\"action\",\"clocks\":[\"action\"],\"interval\":0.05,\"step_budget\":40,\"action_budget\":-1,\"attempts\":1,\"reset_on_failure\":true,\"settlement_seconds\":30.0}" }
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240

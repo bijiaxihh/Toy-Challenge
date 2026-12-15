@@ -1,0 +1,2 @@
+import {pick,moveTo} from './controller.js';
+export default {next(s,c){const i=Math.floor((c.step-1)/5),phase=(c.step-1)%5;if(i>=s.order.length)return c.step===16?{action:'wait',duration:2}:null;const id=s.order[i],p=s.targets[id],a=s.objects[id].position,rot=s.angles[id];if(phase===0)return pick(s,id);if(phase===1)return {...moveTo(s,id,[a[0],220,a[2]],rot),duration:2};if(phase===2)return {...moveTo(s,id,s.pretargets[id],rot),duration:2};if(phase===3)return {...moveTo(s,id,p,rot),duration:2};return {action:'release'};}};

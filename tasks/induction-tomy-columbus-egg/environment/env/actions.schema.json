@@ -1,0 +1,161 @@
+{
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "wait"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "look"
+        },
+        "yaw": {
+          "type": "number"
+        },
+        "elevation": {
+          "type": "number",
+          "minimum": -85,
+          "maximum": 85
+        },
+        "distance": {
+          "type": "number",
+          "minimum": 65,
+          "maximum": 500
+        }
+      },
+      "required": [
+        "action",
+        "yaw",
+        "elevation",
+        "distance"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "grasp"
+        },
+        "hand": {
+          "enum": [
+            "L",
+            "R"
+          ]
+        },
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "action",
+        "hand",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "release"
+        },
+        "hand": {
+          "enum": [
+            "L",
+            "R"
+          ]
+        }
+      },
+      "required": [
+        "action",
+        "hand"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "twist"
+        },
+        "degrees": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "action",
+        "degrees"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "slide"
+        },
+        "position": {
+          "type": "number",
+          "minimum": -1.8,
+          "maximum": 1.8
+        }
+      },
+      "required": [
+        "action",
+        "position"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "pose"
+        },
+        "degrees": {
+          "type": "number"
+        },
+        "roll": {
+          "type": "number"
+        },
+        "yaw": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0
+        },
+        "x": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "action",
+        "degrees"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

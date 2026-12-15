@@ -1,0 +1,99 @@
+[
+  {
+    "action": "pick",
+    "x": 0.5124783253122466,
+    "y": 0.5428407944874848,
+    "hand": "right"
+  },
+  {
+    "action": "move",
+    "right": -10,
+    "hand": "right",
+    "duration": 0.7
+  },
+  {
+    "action": "pick",
+    "hand": "left",
+    "x": 0.4851250834303402,
+    "y": 0.5362717653562045,
+    "add": true
+  },
+  {
+    "action": "release",
+    "hand": "right"
+  },
+  {
+    "action": "pick",
+    "hand": "right",
+    "x": 0.46387929232590935,
+    "y": 0.616718785379915
+  },
+  {
+    "action": "move",
+    "hand": "right",
+    "lift": 0.5,
+    "duration": 0.7
+  },
+  {
+    "action": "move",
+    "hand": "right",
+    "right": 10,
+    "duration": 0.7
+  },
+  {
+    "action": "move",
+    "hand": "right",
+    "right": 0.06252035788422461,
+    "lift": -0.16607149042969382,
+    "away": 0.0358717344379049,
+    "pitch": 0.0017425914975152577,
+    "yaw": -0.01615607137386028,
+    "roll": -1.3185795394207138,
+    "duration": 0.7
+  },
+  {
+    "action": "release",
+    "hand": "left",
+    "slot": 2
+  },
+  {
+    "action": "pick",
+    "hand": "left",
+    "x": 0.45982142857142855,
+    "y": 0.6076923076923076,
+    "add": true
+  },
+  {
+    "action": "release",
+    "hand": "right"
+  },
+  {
+    "action": "pick",
+    "hand": "right",
+    "x": 0.4984719919772907,
+    "y": 0.6159126138872021
+  },
+  {
+    "action": "move",
+    "hand": "right",
+    "right": -0.09192039447095901,
+    "lift": -0.01335424516872763,
+    "away": -0.044733001061207034,
+    "pitch": 0.05966285153460148,
+    "yaw": -0.012204845093530077,
+    "roll": -0.09451091037759646,
+    "duration": 0.7
+  },
+  {
+    "action": "move",
+    "hand": "right",
+    "right": -0.00044742248382022347,
+    "lift": -0.016873263406261857,
+    "away": -19.999992877318608,
+    "duration": 0.7
+  },
+  {
+    "action": "release",
+    "hand": "right"
+  }
+]

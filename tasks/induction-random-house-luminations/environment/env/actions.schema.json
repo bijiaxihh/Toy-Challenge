@@ -1,0 +1,7 @@
+{"oneOf":[
+ {"type":"object","properties":{"action":{"const":"grip"},"x":{"type":"number","minimum":0,"maximum":1},"y":{"type":"number","minimum":0,"maximum":1}},"required":["action","x","y"],"additionalProperties":false},
+ {"type":"object","properties":{"action":{"const":"rotate"},"axis_x":{"type":"number","minimum":-1,"maximum":1},"axis_y":{"type":"number","minimum":-1,"maximum":1},"axis_z":{"type":"number","minimum":-1,"maximum":1},"degrees":{"type":"number","minimum":-180,"maximum":180}},"required":["action","axis_x","axis_y","axis_z","degrees"],"additionalProperties":false},
+ {"type":"object","properties":{"action":{"const":"release"}},"required":["action"],"additionalProperties":false},
+ {"type":"object","properties":{"action":{"const":"look"},"yaw":{"type":"number","minimum":-180,"maximum":180},"pitch":{"type":"number","minimum":-80,"maximum":80}},"required":["action","yaw","pitch"],"additionalProperties":false},
+ {"type":"object","properties":{"action":{"const":"power"}},"required":["action"],"additionalProperties":false}
+]}

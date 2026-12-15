@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "toy-challenge-harbor"
+version = "0.1.0"
+description = "Toy Challenge (107 interactive visual-action toy tasks) in standard Harbor format with pure-visual ToyChallengeAgent."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "jsonschema>=4.23",
+    "PyYAML>=6.0",
+]
+
+[project.scripts]
+toy-challenge = "toy_challenge.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["toychest", "src/toy_challenge"]

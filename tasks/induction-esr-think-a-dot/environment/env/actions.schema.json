@@ -1,0 +1,8 @@
+{
+  "type": "object",
+  "oneOf": [
+    {"properties":{"action":{"const":"drag"},"from_x":{"type":"number","minimum":0,"maximum":1},"from_y":{"type":"number","minimum":0,"maximum":1},"to_x":{"type":"number","minimum":0,"maximum":1},"to_y":{"type":"number","minimum":0,"maximum":1}},"required":["action","from_x","from_y","to_x","to_y"],"additionalProperties":false},
+    {"properties":{"action":{"const":"tilt"},"degrees":{"type":"number","minimum":-100,"maximum":100}},"required":["action","degrees"],"additionalProperties":false},
+    {"properties":{"action":{"const":"wait"}},"required":["action"],"additionalProperties":false}
+  ]
+}

@@ -1,0 +1,17 @@
+# Task: Over-under Marble
+
+Bring the ball to rest in the finish bowl.
+
+Use `tilt` to set the orientation of the whole toy, in degrees from its initial pose. These are absolute target angles, composed in yaw–pitch–roll order, not a request to turn through a specified number of revolutions. Pitch rotates about the left–right axis, yaw about the vertical axis, and roll about the front–back axis. With yaw and roll zero, positive pitch lowers the front. With yaw and pitch zero, positive roll lowers the left. The toy takes the shortest rotation to the requested orientation at up to 120 degrees per second, completing that rotation before the next action. You cannot hold the ball directly.
+
+Use `look` to set the absolute viewing azimuth, elevation or distance. Azimuth zero views the front; positive azimuth moves toward the right side. Positive elevation looks down from above. Distance is in metres. This moves the camera and does not change the toy's orientation. `wait` leaves the controls unchanged. Camera and wait actions advance at least 0.25 seconds. Tilts advance at least 0.25 seconds, or longer if the rotation needs it; the ball continues moving throughout. The next action starts on a 0.02-second clock boundary after completion. Thinking time is paused. You may submit 1 to 3 actions per reply; they finish in order before the next image. Each reply uses one of the 40 shared steps.
+
+The ball can leave a track and roll inside the shell. You may recover it by tilting the toy or reset to the same initial state using the remaining shared budget. Complete the goal with the ball supported inside the bowl and at rest.
+
+## Action schema (one action)
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "anyOf": [{"allOf": [{"$id": "urn:toychest:package-action-schema", "oneOf": [{"additionalProperties": false, "properties": {"action": {"const": "tilt"}, "pitch": {"maximum": 180, "minimum": -180, "type": "number"}, "roll": {"maximum": 180, "minimum": -180, "type": "number"}, "yaw": {"maximum": 180, "minimum": -180, "type": "number"}}, "required": ["action", "pitch", "yaw", "roll"], "type": "object"}, {"additionalProperties": false, "properties": {"action": {"const": "look"}, "azimuth": {"maximum": 180, "minimum": -180, "type": "number"}, "distance": {"maximum": 0.6, "minimum": 0.23, "type": "number"}, "elevation": {"maximum": 85, "minimum": -85, "type": "number"}}, "required": ["action", "azimuth", "elevation"], "type": "object"}, {"additionalProperties": false, "properties": {"action": {"const": "wait"}}, "required": ["action"], "type": "object"}]}, {"not": {"properties": {"action": {"const": "reset"}}, "required": ["action"], "type": "object"}}]}, {"additionalProperties": false, "description": "Restart the same seeded scene; costs one action, preserves history and remaining budgets.", "properties": {"action": {"const": "reset"}}, "required": ["action"], "type": "object"}]}
+
+## Budget
+40 steps (replies) at most, shared across resets after a failure.
+Clock: action.
+When the decision/action budget is exhausted, no further commands or model replies are allowed. Existing controls and grips remain unchanged while the host advances the scene in 0.25-second intervals for up to 30 additional simulated seconds, stopping at task success or failure. This passive outcome settlement does not consume steps or actions and never releases, stops, retrieves, or resets anything for you.

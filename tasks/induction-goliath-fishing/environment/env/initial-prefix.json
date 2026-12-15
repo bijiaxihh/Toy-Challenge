@@ -1,0 +1,20 @@
+{
+  "purpose": "Ordinary high rod preparation with the original motor running, without contact or recovery. Entire state retained; public time is reset after three fixed intervals.",
+  "interval": 0.25,
+  "actions": [
+    {
+      "action": "move",
+      "x": 90,
+      "y": 170,
+      "z": 70
+    },
+    {
+      "action": "move",
+      "y": 170
+    },
+    {
+      "action": "move",
+      "y": 170
+    }
+  ]
+}

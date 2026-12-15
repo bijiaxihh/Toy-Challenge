@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BabyToy · 试玩</title>
+<link rel="stylesheet" href="/ui.css">
+<script type="importmap">{"imports":{"three":"/shell/vendor/three.module.js"}}</script>
+<style>
+.layout { display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:18px; align-items:start; }
+#scene { width:100%; height:auto; display:block; border-radius:10px; background:#ebe8e1; touch-action:none; cursor:grab; }
+#scene:active { cursor:grabbing; }
+.bar,.kinds { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:10px 0; }
+.field label { display:block; margin-top:10px; font-weight:600; }
+.field input,.field select { width:100%; }
+#form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 12px; }
+#form .field .muted { font-size:11px; margin:4px 0; }
+#kinds [aria-pressed="true"] { border-color:var(--accent); font-weight:700; }
+#submit { margin-top:12px; }
+.instruction { white-space:pre-wrap; font-size:13px; max-height:50vh; overflow:auto; }
+#history { max-height:230px; overflow:auto; padding-left:22px; font-size:12px; }
+#json { width:100%; min-height:70px; }
+#banner { font-weight:600; padding:10px 0; }
+@media(max-width:900px) { .layout { grid-template-columns:1fr; } }
+</style>
+<body>
+<header class="top">
+  <a href="/">← 题目总览</a>　<a id="detail">视频与轨迹</a>
+  <h1 id="title" style="margin-top:8px">试玩</h1>
+  <div id="ability" class="sub"></div>
+  <div class="sub">随手试玩，关闭即结束。发现问题时可导出这次操作。</div>
+</header>
+<main class="wrap layout">
+  <div>
+    <canvas id="scene" width="960" height="720" tabindex="0" aria-label="玩具交互画布"></canvas>
+    <div class="bar">
+      <button class="btn" id="reset">重置场景（保留记录）</button>
+      <button class="btn" id="restart">新试玩（清空记录）</button>
+      <label>Seed <input id="seed" type="number" step="1" value="1" style="width:75px"></label>
+      <button class="btn" id="export">导出问题记录</button>
+      <span class="tag grey" id="phase">加载中</span>
+      <span class="muted" id="count"></span>
+    </div>
+    <p id="hint" class="muted"></p>
+    <div class="bar" id="directControls" hidden></div>
+    <div id="banner" role="status"></div>
+    <div class="muted" id="feedback"></div>
+  </div>
+  <aside>
+    <div class="panel"><details open><summary>题目说明</summary><div class="instruction" id="instruction"></div></details></div>
+    <div class="panel" style="margin-top:14px">
+      <strong>动作控制</strong>
+      <div class="kinds" id="kinds" aria-label="选择动作"></div>
+      <p class="muted" id="formHint"></p>
+      <form id="form" aria-label="动作参数"></form>
+      <button class="btn primary" id="submit" type="submit" form="form">执行一次</button>
+      <div id="result" role="status"></div>
+      <details style="margin-top:12px"><summary>JSON 调试</summary>
+        <textarea id="json" aria-label="动作 JSON"></textarea><button class="btn" id="sendJson">执行 JSON</button>
+      </details>
+    </div>
+    <div class="panel" style="margin-top:14px"><details><summary>本次操作</summary><ol id="history"></ol></details></div>
+  </aside>
+</main>
+<script type="module" src="/shell/play.js"></script>
+</body>
+</html>

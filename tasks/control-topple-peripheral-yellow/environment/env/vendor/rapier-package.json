@@ -1,0 +1,57 @@
+{
+  "name": "@dimforge/rapier3d-compat",
+  "type": "module",
+  "collaborators": [
+    "S\u00e9bastien Crozet <developer@crozet.re>"
+  ],
+  "description": "3-dimensional physics engine in Rust - official JS bindings. Compatibility package with inlined webassembly as base64.",
+  "version": "0.19.3",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dimforge/rapier.js"
+  },
+  "files": [
+    "*"
+  ],
+  "main": "rapier.cjs",
+  "homepage": "https://rapier.rs",
+  "types": "rapier.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ],
+  "keywords": [
+    "physics",
+    "dynamics",
+    "rigid",
+    "real-time",
+    "joints"
+  ],
+  "module": "rapier.mjs",
+  "exports": {
+    ".": {
+      "types": "./rapier.d.ts",
+      "require": "./rapier.cjs",
+      "import": "./rapier.mjs"
+    }
+  },
+  "babytoy_patch": {
+    "name": "analytic-cylinder-ccd-and-frozen-resweep",
+    "upstream_version": "0.19.3",
+    "candidate_sha256": "7a182676285ffc6e44e39e3996c4391acb8b73f1adf111bd3dd8db249e85950e",
+    "changes": [
+      "Preserve Cylinder::ccd_thickness=min(radius,half_height).",
+      "When either rigid body has already been frozen by CCD, bypass the thickness shortcut and perform the existing nonlinear secondary-impact cast. No IDs or shape special cases."
+    ],
+    "previous_bundle_provenance": {
+      "name": "analytic-cylinder-ccd-thickness",
+      "upstream_version": "0.19.3",
+      "change": "Cylinder::ccd_thickness returns min(radius, half_height) instead of radius. No other source algorithm change.",
+      "candidate_sha256": "d29ba8c7df87c1d195a226a8821bf8bb4cf7dc244477faf193515909aa70ddaa",
+      "same_build_unpatched_baseline_sha256": "2062faff15dd2eca6f20aa7ca52ef5b35a971f51be52d85f6d76e8e94ca897bf",
+      "component_evidence_directory": "docs/task-development/topple-cylinder-ccd-candidate-dice-20261025"
+    },
+    "new_component_evidence_directory": "docs/task-development/topple-frozen-resweep-candidate-author-20261025",
+    "status": "Local same-warm-input step584 verified; public task integration not yet tested."
+  }
+}

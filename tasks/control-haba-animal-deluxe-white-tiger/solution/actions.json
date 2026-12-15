@@ -1,0 +1,30 @@
+[
+  {
+    "action": "pick",
+    "x": 0.895,
+    "y": 0.69
+  },
+  {
+    "action": "move",
+    "lift": 160,
+    "duration": 3
+  },
+  {
+    "action": "move",
+    "right": -110,
+    "away": 50,
+    "duration": 2.5
+  },
+  {
+    "action": "move",
+    "lift": -38,
+    "duration": 2
+  },
+  {
+    "action": "release"
+  },
+  {
+    "action": "wait",
+    "duration": 3
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "action": {"const": "turn"},
+        "x": {"type": "number", "minimum": 0, "maximum": 1, "description": "Horizontal image fraction, left to right."},
+        "y": {"type": "number", "minimum": 0, "maximum": 1, "description": "Vertical image fraction, top to bottom."},
+        "degrees": {"type": "integer", "enum": [-270, -180, -90, 90, 180, 270], "description": "Continuous face turn; positive clockwise as viewed from outside that face."}
+      },
+      "required": ["action", "x", "y", "degrees"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {"const": "look"},
+        "horizontal": {"type": "number", "minimum": -360, "maximum": 360, "description": "Relative horizontal viewpoint angle in degrees."},
+        "vertical": {"type": "number", "minimum": -180, "maximum": 180, "description": "Relative vertical viewpoint angle in degrees; positive raises the camera."}
+      },
+      "required": ["action", "horizontal", "vertical"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {"action": {"const": "wait"}},
+      "required": ["action"],
+      "additionalProperties": false
+    }
+  ]
+}

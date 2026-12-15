@@ -1,0 +1,44 @@
+version = "1.0"
+
+[task]
+name = "arkevo/control-riffraff-upper-yardarm-double-load"
+authors = [{ name = "Tongxu Luo" }, { name = "Jiaxi Bi" }, { name = "Zilong Huang" }, { name = "Yuxuan Cheng" }, { name = "Chenglong Shi" }, { name = "Yuxin Chen" }, { name = "Yi Zhang" }, { name = "Minghao Wu" }, { name = "Longtai Xie" }, { name = "Fei Xiong" }, { name = "Benyou Wang" }, { name = "Zhengyang Tang" }, { name = "Qi Gu" }]
+description = "Riff Raff — two loads on the upper yardarm"
+keywords = ["toy-challenge", "control", "action-clock", "visual-agent"]
+
+[metadata]
+original_task_id = "spatial-support-riffraff-upper-yardarm-double-load"
+original_version = "0.2.4"
+ability = "control"
+dimension = "spatial"
+clock = "action"
+interval = 0.1
+step_budget = 40
+action_budget = -1
+reset_on_failure = true
+settlement_seconds = 30
+toy = "Zoch Riff Raff 601105012, source-inspired occupied area 9"
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier"]
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "shared"
+user = "root"
+env = { TOY_VERIFIER_TOKEN = "toy-challenge-verifier-secret" }
+
+[solution]
+env = { TOY_ORACLE_TOKEN = "toy-challenge-oracle-secret" }
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+docker_image = "ghcr.io/bijiaxihh/toy-challenge-runtime:v1"
+workdir = "/workspace"
+env = { TOY_TASK_ID = "current", TOY_SIM_URL = "http://127.0.0.1:8000", TOY_TASK_META = "{\"id\":\"spatial-support-riffraff-upper-yardarm-double-load\",\"version\":\"0.2.4\",\"title\":\"Riff Raff — two loads on the upper yardarm\",\"ability\":\"control\",\"dimension\":\"spatial\",\"clock\":\"action\",\"clocks\":[\"action\"],\"interval\":0.1,\"step_budget\":40,\"action_budget\":-1,\"attempts\":1,\"reset_on_failure\":true,\"settlement_seconds\":30.0}" }
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240

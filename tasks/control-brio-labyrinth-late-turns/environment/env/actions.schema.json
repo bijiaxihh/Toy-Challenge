@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "turn"
+        },
+        "side": {
+          "type": "number",
+          "description": "Board target degrees about X, positive slopes toward the front."
+        },
+        "front": {
+          "type": "number",
+          "description": "Board target degrees about Z, positive slopes left."
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "action",
+        "side",
+        "front",
+        "duration"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "wait"
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "action",
+        "duration"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "look"
+        },
+        "horizontal": {
+          "type": "number",
+          "description": "Orbit degrees."
+        },
+        "vertical": {
+          "type": "number",
+          "description": "Elevation degrees."
+        },
+        "zoom": {
+          "type": "number",
+          "description": "Millimetres closer."
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "front"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "select"
+        },
+        "knob": {
+          "type": "string",
+          "enum": [
+            "side",
+            "front"
+          ],
+          "description": "Select a knob for mouse control; does not advance time."
+        }
+      },
+      "required": [
+        "action",
+        "knob"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+version = "1.0"
+
+[task]
+name = "arkevo/exploration-gear-windmill"
+authors = [{ name = "Tongxu Luo" }, { name = "Jiaxi Bi" }, { name = "Zilong Huang" }, { name = "Yuxuan Cheng" }, { name = "Chenglong Shi" }, { name = "Yuxin Chen" }, { name = "Yi Zhang" }, { name = "Minghao Wu" }, { name = "Longtai Xie" }, { name = "Fei Xiong" }, { name = "Benyou Wang" }, { name = "Zhengyang Tang" }, { name = "Qi Gu" }]
+description = "Gear Windmill · Turn the blades"
+keywords = ["toy-challenge", "exploration", "action-clock", "visual-agent"]
+
+[metadata]
+original_task_id = "exploration-gear-windmill"
+original_version = "0.2.1-transmission-history"
+ability = "exploration"
+dimension = "spatial"
+clock = "action"
+interval = 0.02
+step_budget = 40
+action_budget = -1
+reset_on_failure = true
+settlement_seconds = 30
+toy = "User-proposed gear windmill; original mechanical desk-toy approximation"
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier"]
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "shared"
+user = "root"
+env = { TOY_VERIFIER_TOKEN = "toy-challenge-verifier-secret" }
+
+[solution]
+env = { TOY_ORACLE_TOKEN = "toy-challenge-oracle-secret" }
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+docker_image = "ghcr.io/bijiaxihh/toy-challenge-runtime:v1"
+workdir = "/workspace"
+env = { TOY_TASK_ID = "current", TOY_SIM_URL = "http://127.0.0.1:8000", TOY_TASK_META = "{\"id\":\"exploration-gear-windmill\",\"version\":\"0.2.1-transmission-history\",\"title\":\"Gear Windmill · Turn the blades\",\"ability\":\"exploration\",\"dimension\":\"spatial\",\"clock\":\"action\",\"clocks\":[\"action\"],\"interval\":0.02,\"step_budget\":40,\"action_budget\":-1,\"attempts\":1,\"reset_on_failure\":true,\"settlement_seconds\":30.0}" }
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240

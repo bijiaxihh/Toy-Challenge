@@ -1,0 +1,700 @@
+{
+  "registration": "2026-10-24-shared-drive-and-connector-v7-before-dynamics",
+  "units": "mm, deg, s; 14 mm ball is an arbitrary absolute scale",
+  "ball_radius": 7,
+  "floor_thickness": 2.2,
+  "wall_height": 9,
+  "wall_width": 2,
+  "source": "docs/task-designs/screwball-levelup-ladder-20261024/public/sources/official-us-03.jpg",
+  "source_pixel_anchors": {
+    "yellow_left_exit": [
+      465,
+      673
+    ],
+    "yellow_right_bowl": [
+      1135,
+      711
+    ],
+    "pink_rear_left": [
+      374,
+      884
+    ],
+    "pink_right_exit": [
+      844,
+      853
+    ],
+    "pink_front_lobe": [
+      628,
+      975
+    ],
+    "connector_outer_right": [
+      1012,
+      857
+    ]
+  },
+  "tray_approximation": "planar floors and smooth finite curved rims; depths, axle and physical dimensions are not measured. Curves register the visible three-lobed topology; they are not a CAD or exact perspective reconstruction.",
+  "pink": {
+    "origin": [
+      -72,
+      264,
+      12
+    ],
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "outline": [
+      [
+        -72,
+        0
+      ],
+      [
+        -64,
+        -10
+      ],
+      [
+        -43,
+        -13
+      ],
+      [
+        -20,
+        -10
+      ],
+      [
+        -10,
+        0
+      ],
+      [
+        68,
+        0
+      ],
+      [
+        68,
+        22
+      ],
+      [
+        -10,
+        22
+      ],
+      [
+        -5,
+        30
+      ],
+      [
+        -5,
+        45
+      ],
+      [
+        -12,
+        54
+      ],
+      [
+        -30,
+        62
+      ],
+      [
+        -52,
+        62
+      ],
+      [
+        -70,
+        54
+      ],
+      [
+        -78,
+        44
+      ],
+      [
+        -78,
+        22
+      ]
+    ],
+    "walls": [
+      [
+        [
+          -72,
+          0
+        ],
+        [
+          -64,
+          -10
+        ],
+        [
+          -43,
+          -13
+        ],
+        [
+          -20,
+          -10
+        ],
+        [
+          -10,
+          0
+        ],
+        [
+          68,
+          0
+        ]
+      ],
+      [
+        [
+          68,
+          22
+        ],
+        [
+          -10,
+          22
+        ],
+        [
+          -20,
+          25
+        ],
+        [
+          -22,
+          34
+        ],
+        [
+          -15,
+          40
+        ]
+      ],
+      [
+        [
+          -65,
+          30
+        ],
+        [
+          -58,
+          20
+        ],
+        [
+          -45,
+          18
+        ],
+        [
+          -31,
+          22
+        ],
+        [
+          -29,
+          30
+        ],
+        [
+          -35,
+          36
+        ],
+        [
+          -46,
+          38
+        ]
+      ],
+      [
+        [
+          -72,
+          0
+        ],
+        [
+          -78,
+          10
+        ],
+        [
+          -78,
+          22
+        ],
+        [
+          -70,
+          28
+        ],
+        [
+          -65,
+          30
+        ],
+        [
+          -72,
+          36
+        ],
+        [
+          -78,
+          44
+        ],
+        [
+          -70,
+          54
+        ],
+        [
+          -52,
+          62
+        ],
+        [
+          -30,
+          62
+        ],
+        [
+          -12,
+          54
+        ],
+        [
+          -5,
+          45
+        ],
+        [
+          -8,
+          38
+        ],
+        [
+          -15,
+          36
+        ],
+        [
+          -25,
+          38
+        ]
+      ]
+    ],
+    "exit": [
+      [
+        68,
+        0
+      ],
+      [
+        68,
+        22
+      ]
+    ]
+  },
+  "yellow": {
+    "origin": [
+      -26,
+      310,
+      12
+    ],
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "outline": [
+      [
+        78,
+        22
+      ],
+      [
+        78,
+        44
+      ],
+      [
+        70,
+        54
+      ],
+      [
+        52,
+        62
+      ],
+      [
+        30,
+        62
+      ],
+      [
+        12,
+        54
+      ],
+      [
+        5,
+        45
+      ],
+      [
+        5,
+        30
+      ],
+      [
+        10,
+        22
+      ],
+      [
+        -68,
+        22
+      ],
+      [
+        -68,
+        0
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        20,
+        -10
+      ],
+      [
+        43,
+        -13
+      ],
+      [
+        64,
+        -10
+      ],
+      [
+        72,
+        0
+      ]
+    ],
+    "walls": [
+      [
+        [
+          72,
+          0
+        ],
+        [
+          64,
+          -10
+        ],
+        [
+          43,
+          -13
+        ],
+        [
+          20,
+          -10
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          -68,
+          0
+        ]
+      ],
+      [
+        [
+          -68,
+          22
+        ],
+        [
+          10,
+          22
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          22,
+          34
+        ],
+        [
+          15,
+          40
+        ]
+      ],
+      [
+        [
+          65,
+          30
+        ],
+        [
+          58,
+          20
+        ],
+        [
+          45,
+          18
+        ],
+        [
+          31,
+          22
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          46,
+          38
+        ]
+      ],
+      [
+        [
+          72,
+          0
+        ],
+        [
+          78,
+          10
+        ],
+        [
+          78,
+          22
+        ],
+        [
+          70,
+          28
+        ],
+        [
+          65,
+          30
+        ],
+        [
+          72,
+          36
+        ],
+        [
+          78,
+          44
+        ],
+        [
+          70,
+          54
+        ],
+        [
+          52,
+          62
+        ],
+        [
+          30,
+          62
+        ],
+        [
+          12,
+          54
+        ],
+        [
+          5,
+          45
+        ],
+        [
+          8,
+          38
+        ],
+        [
+          15,
+          36
+        ],
+        [
+          25,
+          38
+        ]
+      ]
+    ],
+    "exit": [
+      [
+        -68,
+        0
+      ],
+      [
+        -68,
+        22
+      ]
+    ]
+  },
+  "slider": {
+    "travel_mm": [
+      -20,
+      20
+    ],
+    "tilt_deg_per_mm": 0.69,
+    "initial_mm": 0,
+    "axis_note": "single visible roll approximation; no invented secondary depth slope or independent axes",
+    "shared_drive": {
+      "tray_type": "dynamic",
+      "pivot_axis": [
+        0,
+        0,
+        1
+      ],
+      "limits_deg": [
+        -13.8,
+        13.8
+      ],
+      "crank_anchor_mm": [
+        0,
+        -15,
+        -24
+      ],
+      "rod_size_mm": [
+        65.05382386916237,
+        2,
+        2
+      ],
+      "rod_density_kg_m3": 1050,
+      "rod_mass_kg": 0.00027322606025048196,
+      "rod_inertia": "computed from finite cuboid geometry, no override",
+      "rod_initial_roll_deg": 45,
+      "rod_collision_groups": 0,
+      "rod_joint_axis": [
+        0,
+        0,
+        1
+      ],
+      "rod_joint_motor": "none",
+      "drive_body": "yellow-floating-maze only",
+      "drive_torque_nm": 0.026,
+      "drive_stiffness_nm_rad": 0.2,
+      "drive_damping_nm_s_rad": 0.004,
+      "body_linear_damping": 0.02,
+      "body_angular_damping": 0.02,
+      "joint_contacts": false
+    }
+  },
+  "cup": {
+    "arm_pivot": [
+      95,
+      300,
+      48
+    ],
+    "start_deg": 0,
+    "knob_to_arm_ratio": -1,
+    "rim_radius": 14,
+    "bottom_radius": 9,
+    "depth": 17,
+    "stop_center": [
+      24,
+      321,
+      50
+    ],
+    "stop_radius": 4,
+    "stop_length": 22,
+    "hinge_axis": [
+      1,
+      0,
+      0
+    ],
+    "hinge_note": "Distinct passive X hinge carried by the oblique primary arm. Axial cup offset places it right/below the low hub and above the high hub; no world-level servo.",
+    "primary_axis": [
+      0.7071067811865476,
+      0.7071067811865476,
+      0
+    ],
+    "arm_path": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        -17,
+        0
+      ],
+      [
+        7,
+        -28,
+        0
+      ],
+      [
+        7,
+        -40,
+        0
+      ],
+      [
+        18,
+        -55,
+        0
+      ]
+    ],
+    "distal_anchor": [
+      18,
+      -55,
+      0
+    ],
+    "cup_anchor": [
+      -18,
+      13,
+      0
+    ],
+    "drive_torque_nm": 0.08,
+    "drive_stiffness_nm_rad": 0.6,
+    "drive_damping_nm_s_rad": 0.011
+  },
+  "connector": {
+    "origin": [
+      -4,
+      248,
+      24
+    ],
+    "outline": [
+      [
+        0,
+        -12
+      ],
+      [
+        13,
+        -12
+      ],
+      [
+        28,
+        -10
+      ],
+      [
+        43,
+        -5
+      ],
+      [
+        48,
+        2
+      ],
+      [
+        44,
+        10
+      ],
+      [
+        27,
+        9
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        0,
+        10
+      ]
+    ],
+    "roll_deg": -9,
+    "wall_height": 5,
+    "next_blue_top_y": 212,
+    "note": "finite connector directly beyond the pink right outlet, no extra tray",
+    "registration_v7": "Independent DESIGN_PASS_RECONSTRUCTION: original finite connector translated +12mm Z only to align source-adjoining opening with pink chute. Explicit continuity approximation, not manufacturer dimensions."
+  },
+  "physics": {
+    "step": 0.0010416666666666667,
+    "scale": 1000,
+    "gravity_mm_s2": 9810,
+    "steel_density": 7800,
+    "plastic_density": 1050,
+    "friction": 0.23,
+    "restitution": 0.04,
+    "ball_linear_damping": 0.02,
+    "ball_angular_damping": 0.02,
+    "cup_angular_damping": 0.25
+  },
+  "limitations": [
+    "No manufacturer CAD/dimensions. The two 3D bowl-depth profiles are a declared smooth-outline engineering approximation to the visible source.",
+    "Only shared scalar motion is evidenced; roll axis approximates the front-view movement.",
+    "Far-away completed native stages are represented as finite physical neighbor geometry, with their relevant couplings; not selectable ball dragging."
+  ],
+  "source_correction_v2": {
+    "reason": "Before any maze dynamics: full 1080p frame289.5s shows bowl/chute width about 1:1, while v1 allotted almost the whole tray to the bowl. Official03 supports mirrored folded bowl/rim topology. Approximate bowl width74mm and chute78mm now preserve that coarse ratio. Exact depth and curved endpoints remain explicitly approximate.",
+    "cup_depth": "official05 puts the cup forward of the corkscrew; v1 collided during the first6degrees, before any maze control. Free cup/stop depth now50mm, spiral depth7mm. Neither ball properties nor arm trajectory/stop XY changed."
+  },
+  "oblique_source_registration": "Root DESIGN_PASS_RECONSTRUCTION cc6eb824967cb0300295b845f808d05b4b9ba3ae2efb7c0d2012c8241cd04a61. Primary(95,300,48), low distal(+18,-55,0), eccentric cup(-18,+13,0 anchor), primaryaxis45deg fixed before dynamics. Primary +180deg knob gives low hub(113,245,48) to high hub(40,318,48), with outward intermediate depth. These are coherent source-proportion approximations, not fitted unseen dimensions. Existing ball/maze/stop/material constants unchanged.",
+  "precision_course": {
+    "note": "Research inserts: open, curved tongues fitted to the two original seesaw chutes. The yellow tongue reaches farther out; the pink tongue rises higher. Both are engineering approximations, as is the gain of the shared drive.",
+    "yellow": {
+      "start": 62,
+      "end": 90,
+      "rise": 6.2
+    },
+    "pink": {
+      "start": 53,
+      "end": 86,
+      "rise": 13
+    }
+  }
+}

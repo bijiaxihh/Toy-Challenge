@@ -1,0 +1,162 @@
+{
+  "groups": [
+    {
+      "group": "static",
+      "color": "#1B2A34",
+      "start": 0,
+      "count": 892341
+    },
+    {
+      "group": "static",
+      "color": "#8A928D",
+      "start": 892341,
+      "count": 511992
+    },
+    {
+      "group": "static",
+      "color": "#F4F4F4",
+      "start": 1404333,
+      "count": 183420
+    },
+    {
+      "group": "static",
+      "color": "#D0D0D0",
+      "start": 1587753,
+      "count": 10320
+    },
+    {
+      "group": "static",
+      "color": "#1B2A34",
+      "start": 1598073,
+      "count": 18144
+    },
+    {
+      "group": "static",
+      "color": "#545955",
+      "start": 1616217,
+      "count": 7347
+    },
+    {
+      "group": "static",
+      "color": "#F4F4F4",
+      "start": 1623564,
+      "count": 3648
+    },
+    {
+      "group": "static",
+      "color": "#FAC80A",
+      "start": 1627212,
+      "count": 225636
+    },
+    {
+      "group": "static",
+      "color": "#B40000",
+      "start": 1852848,
+      "count": 15141
+    },
+    {
+      "group": "static",
+      "color": "#F5CD2F",
+      "start": 1867989,
+      "count": 2040
+    },
+    {
+      "group": "claw-base",
+      "color": "#1B2A34",
+      "start": 1870029,
+      "count": 22986
+    },
+    {
+      "group": "claw-base",
+      "color": "#8A928D",
+      "start": 1893015,
+      "count": 10218
+    },
+    {
+      "group": "jaw-positive",
+      "color": "#1B2A34",
+      "start": 1903233,
+      "count": 14388
+    },
+    {
+      "group": "jaw-positive",
+      "color": "#8A928D",
+      "start": 1917621,
+      "count": 3672
+    },
+    {
+      "group": "jaw-positive",
+      "color": "#FAC80A",
+      "start": 1921293,
+      "count": 8400
+    },
+    {
+      "group": "jaw-negative",
+      "color": "#1B2A34",
+      "start": 1929693,
+      "count": 14388
+    },
+    {
+      "group": "jaw-negative",
+      "color": "#8A928D",
+      "start": 1944081,
+      "count": 3672
+    },
+    {
+      "group": "jaw-negative",
+      "color": "#FAC80A",
+      "start": 1947753,
+      "count": 8400
+    },
+    {
+      "group": "carrier",
+      "color": "#1B2A34",
+      "start": 1956153,
+      "count": 44526
+    },
+    {
+      "group": "carrier",
+      "color": "#8A928D",
+      "start": 2000679,
+      "count": 13728
+    },
+    {
+      "group": "barrel",
+      "color": "#FAC80A",
+      "start": 2014407,
+      "count": 4671
+    },
+    {
+      "group": "piston",
+      "color": "#1B2A34",
+      "start": 2019078,
+      "count": 1752
+    },
+    {
+      "group": "eye",
+      "color": "#1B2A34",
+      "start": 2020830,
+      "count": 1140
+    },
+    {
+      "group": "eye",
+      "color": "#D0D0D0",
+      "start": 2021970,
+      "count": 528
+    },
+    {
+      "group": "valve-handle",
+      "color": "#1B2A34",
+      "start": 2022498,
+      "count": 474
+    },
+    {
+      "group": "mount-bracket",
+      "color": "#8A928D",
+      "start": 2022972,
+      "count": 4158
+    }
+  ],
+  "source": "Philo original8868 B-model OMR plus LDraw official parts, CCAL2.0; render only",
+  "missing": []
+}

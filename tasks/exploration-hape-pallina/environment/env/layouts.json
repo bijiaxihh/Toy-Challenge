@@ -1,0 +1,96 @@
+[
+  {
+    "name": "six-sticks-after-green-eight",
+    "rods": [
+      "rod-1",
+      "rod-2",
+      "rod-3",
+      "rod-4",
+      "rod-5",
+      "rod-6",
+      "rod-7",
+      "rod-8",
+      "rod-9",
+      "rod-10"
+    ],
+    "balls": [
+      [
+        28,
+        255,
+        -26
+      ],
+      [
+        -12,
+        265,
+        -22
+      ],
+      [
+        -32,
+        275,
+        8
+      ],
+      [
+        9,
+        285,
+        17
+      ],
+      [
+        37,
+        295,
+        12
+      ],
+      [
+        -17,
+        305,
+        38
+      ],
+      [
+        -4,
+        315,
+        -40
+      ],
+      [
+        -38,
+        325,
+        -28
+      ]
+    ],
+    "remove": [
+      "rod-3",
+      "rod-5",
+      "rod-4"
+    ],
+    "settleSeconds": 3,
+    "prepareActions": [
+      {
+        "action": "look",
+        "horizontal": 55,
+        "vertical": 30
+      },
+      {
+        "action": "pick",
+        "x": 0.464,
+        "y": 0.388,
+        "hand": "right"
+      },
+      {
+        "action": "move",
+        "right": -151,
+        "lift": 77,
+        "away": 223,
+        "duration": 1.5
+      },
+      {
+        "action": "release",
+        "hand": "right"
+      },
+      {
+        "action": "wait",
+        "duration": 0.8
+      }
+    ],
+    "carryAway": [
+      "rod-8"
+    ]
+  }
+]

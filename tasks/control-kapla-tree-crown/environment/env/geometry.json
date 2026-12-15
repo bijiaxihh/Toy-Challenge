@@ -1,0 +1,9 @@
+{
+  "L": 117,
+  "W": 23.4,
+  "T": 7.8,
+  "density_kg_m3": 500,
+  "friction": 0.5,
+  "nominal_scale": "Engineering approximation; manufacturer-supported 1:3:15, not calibrated dimensions.",
+  "physics_source": "Task-owned existing physical hand engine; unchanged core engine, native free cuboids."
+}

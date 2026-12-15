@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BabyToy · 题目总览</title>
+<link rel="stylesheet" href="/ui.css">
+<body>
+<header class="top">
+  <h1>BabyToy · 题目总览</h1>
+  <div class="sub">看视频、定位问题、统计成绩，或打开玩具直接试玩。</div>
+  <div class="filters">
+    <input id="search" type="search" placeholder="搜索题目或玩具" aria-label="搜索题目">
+    <label>Job <select id="job"><option value="">全部</option></select></label>
+    <label>模型 <select id="model"><option value="">全部</option></select></label>
+    <label>主能力 <select id="ability"><option value="">全部</option></select></label>
+    <button class="btn small" id="refresh">刷新</button>
+    <span id="updated" class="muted"></span>
+  </div>
+  <section class="domain-overview" aria-label="按能力筛选与查看成绩">
+    <div class="domain-heading">
+      <h2>能力概览</h2>
+      <button class="btn small" id="all-domains" aria-pressed="true">All · 全部能力</button>
+    </div>
+    <div id="domains" class="domain-grid"></div>
+    <p class="domain-note">按当前搜索、Job 与模型范围统计。成功率按题目等权；成功 / 有效局数不含异常、运行中和不计分记录，包含有效复核修正。层级不预设分数高低。</p>
+  </section>
+</header>
+<main class="wrap">
+  <div class="panel"><div id="summary"></div><div class="table-scroll" id="scores"></div></div>
+  <div id="sections"></div>
+</main>
+<script type="module">
+import {esc,kind,stats,score,modelLabels,abilities,abilityKey,abilityText} from '/shell/review.js';
+const $ = id => document.getElementById(id);
+const groupsLabels = {...abilities, unclassified:'待分类'};
+const levels = ['perception','control','exploration','induction'];
+const families = [['astra','Astra'],['opus','Opus']];
+$('ability').innerHTML += Object.entries(groupsLabels).map(([value,label])=>`<option value="${value}">${label}</option>`).join('');
+let tasks = [], lastData = null, initialized = false, summaries = new Map();
+function trials(task) { return task.results.filter(t => !$('job').value || t.run === $('job').value); }
+function modelFamily(label) {
+  return families.find(([key]) => new RegExp('(?:^|[-_\\s])'+key+'(?:$|[-_\\s])','i').test(label))?.[0];
+}
+function domainScore(list, family) {
+  let success = 0, n = 0, rate = 0, tested = 0;
+  for (const task of list.filter(t=>t.available)) {
+    const summary = summaries.get(task.id), labels = modelLabels(trials(task));
+    const rows = labels.filter(label=>(!$('model').value || label===$('model').value) && modelFamily(label)===family)
+      .map(label=>summary[label]);
+    const count = rows.reduce((sum,s)=>sum+s.n,0), passed = rows.reduce((sum,s)=>sum+s.success,0);
+    if (count) { n += count; success += passed; rate += passed/count; tested++; }
+  }
+  return {success,n,rate:tested?rate/tested:null,tested};
+}
+function renderDomains(scope) {
+  const selected = $('ability').value;
+  $('all-domains').setAttribute('aria-pressed',String(!selected));
+  $('all-domains').textContent = `All · 全部 ${scope.length} 道题`;
+  $('domains').innerHTML = levels.map((ability,index)=>{
+    const list = scope.filter(t=>abilityKey(t.meta)===ability);
+    const [english,chinese] = abilities[ability].split(' · ');
+    return `<button type="button" class="domain-card" data-domain="${ability}" aria-pressed="${selected===ability}">
+      <span class="domain-title"><span class="domain-level">L${index+1}</span><strong>${esc(english)}</strong><span class="domain-count">${list.length} 道题</span></span>
+      <span class="domain-name">${esc(chinese)}</span>
+      <span class="domain-models">${families.map(([key,label])=>{
+        const s = domainScore(list,key);
+        return `<span class="domain-model" data-model="${key}"><span>${label}</span><strong class="domain-rate">${s.rate===null?'—':(s.rate*100).toFixed(1)+'%'}</strong><span class="domain-fraction">${s.n?`${s.success} / ${s.n} 有效局`:'— / — · 暂无有效评测'}</span></span>`;
+      }).join('')}</span>
+    </button>`;
+  }).join('');
+}
+function taskLink(task, trial = null) {
+  const params = new URLSearchParams({id:task.id});
+  for (const [key,id] of [['q','search'],['job','job'],['model','model'],['ability','ability']]) {
+    if ($(id).value) params.set(key,$(id).value);
+  }
+  if (trial) params.set('trial',trial.path);
+  return '/task?'+params;
+}
+function card(task) {
+  const href = taskLink(task);
+  const runs = trials(task), summary = summaries.get(task.id);
+  // Keep reference recordings available when a model-only job is selected.
+  const references = task.results.filter(t => kind(t)==='oracle');
+  const oracle = stats(references).oracle;
+  const reference = [...references].sort((a,b)=>b.mtime-a.mtime || b.path.localeCompare(a.path))[0];
+  const referenceText = oracle?.n ? `${oracle.success}/${oracle.n}` : oracle?.running ? '验证中' : oracle?.errors ? '验证异常' : '未验证';
+  const referenceLabel = referenceText;
+  const referenceURL = reference ? taskLink(task,reference) : null;
+  const negatives = runs.filter(t=>kind(t)==='negative'), ns = stats(negatives);
+  const expected = Object.values(ns).reduce((n,s)=>n+s.n-s.success,0), total = Object.values(ns).reduce((n,s)=>n+s.n+s.errors+s.running,0);
+  const labels = modelLabels(runs).filter(m => !$('model').value || m === $('model').value);
+  return `<div class="card">
+    <a class="thumb" href="${href}"><span class="empty">${task.thumb_url?'正在加载画面…':'没有保存画面'}</span>${task.thumb_url?`<img src="${esc(task.thumb_url)}" loading="lazy" alt="${esc(task.meta.title)}">`:''}${task.preview_kind==='initial'?'<span class="preview-label">初始场景 · 非评测录像</span>':''}</a>
+    <div class="body"><a class="title" href="${href}">${esc(task.meta.title)}</a>
+      <div class="toy">${esc(task.meta.toy ?? task.id)}</div>
+      <div class="meta">${esc(abilityText(task.meta))}</div>
+      <div>${referenceURL?`<a class="tag ${oracle?.n && oracle.success===oracle.n?'green':'grey'}" href="${esc(referenceURL)}" title="查看参考解与视频">参考解 ${referenceLabel}</a>`:`<span class="tag grey">参考解 ${referenceLabel}</span>`}
+      ${task.available && total?`<span class="tag ${expected===total?'green':'red'}">负例 ${expected}/${total} 符合预期</span>`:''}</div>
+      ${task.available?`<div class="meta">v${esc(task.meta.version)} · ${task.run.step_budget??'∞'} Step / ${task.run.action_budget??'∞'} Action</div>
+      <div class="scores">${labels.map(m=>score(summary[m],m)).join('')}</div>`:`<div class="muted">${esc(task.error)}</div>`}
+      <div class="actions">${task.available?`<a class="btn primary small" href="/play?task=${encodeURIComponent(task.id)}">直接试玩</a>`:''}<a class="btn small" href="${href}">${task.trial_count?'视频与轨迹 · '+task.trial_count+' 局':'查看题目'}</a></div>
+    </div></div>`;
+}
+function render() {
+  const query = $('search').value.toLowerCase();
+  const matching = tasks.filter(t=>JSON.stringify([t.id,t.meta.title,t.meta.toy,abilityText(t.meta)]).toLowerCase().includes(query));
+  // Search removes profiles absent from its matching tasks. Changing ability or
+  // Job keeps the selected profile, including when that narrower scope is empty.
+  options('model',modelLabels(matching.flatMap(t=>t.results)));
+  const scope = matching.filter(t=>!$('job').value || t.jobs.includes($('job').value));
+  const visible = scope.filter(t=>!$('ability').value || abilityKey(t.meta)===$('ability').value);
+  summaries = new Map(scope.map(t=>[t.id,stats(trials(t).filter(r=>kind(r)==='model'))]));
+  renderDomains(scope);
+  const current = visible.filter(t=>t.available);
+  const recordedModels = modelLabels(current.flatMap(trials));
+  const labels = recordedModels.filter(m => !$('model').value || m === $('model').value);
+  $('summary').textContent = `${visible.length} 道题 · 来自 tasks/。最近实测：按每题、模型、seed 在所选 Job 范围内的最近有效记录汇总；版本与协议见运行详情。成功率按题目等权平均，异常和运行中另列，不覆盖已有有效成绩。`;
+  $('scores').innerHTML = `<table class="steps"><thead><tr><th>模型 profile</th><th>成功率（题目等权）</th><th>成功 / 有效局数</th><th>有成绩题目</th><th>异常 / 不计分</th><th>运行中</th></tr></thead><tbody>${labels.map(label=>{
+    const rows = current.map(t=>summaries.get(t.id)[label]).filter(Boolean), tested = rows.filter(s=>s.n);
+    const sum = key=>rows.reduce((n,s)=>n+s[key],0);
+    return `<tr><td>${esc(label)}</td><td>${tested.length?(tested.reduce((n,s)=>n+s.success/s.n,0)/tested.length*100).toFixed(1)+'%':'—'}</td><td>${sum('success')} / ${sum('n')}</td><td>${tested.length} / ${current.length}</td><td>${sum('errors')}</td><td>${sum('running')}</td></tr>`;
+  }).join('')}</tbody></table>`;
+  if (!labels.length) $('scores').innerHTML = '<p class="muted">所选范围暂无模型成绩；已有记录和视频可在题目页查看。</p>';
+  const groups = Object.fromEntries(Object.keys(groupsLabels).map(a=>[a,[]]));
+  for (const t of visible) groups[abilityKey(t.meta)].push(t);
+  $('sections').innerHTML = Object.entries(groups).filter(([,list])=>list.length).map(([ability,list])=>{
+    return `<h2 class="section" data-ability="${ability}">${levels.includes(ability)?'L'+(levels.indexOf(ability)+1)+' · ':''}${esc(groupsLabels[ability])}<small>${list.length} 道题</small></h2><div class="grid">${list.map(card).join('')}</div>`;
+  }).join('') || '<p class="muted">没有符合筛选条件的题目。</p>';
+  for (const img of $('sections').querySelectorAll('.thumb img')) {
+    const ready=()=>{img.previousElementSibling.hidden=true;};
+    const failed=()=>{img.hidden=true;img.previousElementSibling.textContent='画面加载失败 · 点击查看题目';};
+    img.onload=ready;img.onerror=failed;
+    if(img.complete){if(img.naturalWidth)ready();else failed();}
+  }
+}
+function options(id, values) {
+  const selected = $(id).value;
+  $(id).innerHTML = '<option value="">全部</option>'+values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
+  $(id).value = values.includes(selected)?selected:'';
+}
+function restoreFilters() {
+  const params = new URLSearchParams(location.search);
+  $('search').value = params.get('q') ?? '';
+  for (const id of ['job','model','ability']) {
+    const value = params.get(id) ?? '';
+    $(id).value = [...$(id).options].some(o=>o.value===value)?value:'';
+  }
+}
+function changeFilters(replace = false) {
+  render();
+  const url = new URL(location.href);
+  for (const [key,id] of [['q','search'],['job','job'],['model','model'],['ability','ability']]) {
+    if ($(id).value) url.searchParams.set(key,$(id).value);
+    else url.searchParams.delete(key);
+  }
+  if (url.href!==location.href) history[replace?'replaceState':'pushState'](null,'',url);
+}
+async function refresh() {
+  try {
+    const response = await fetch('/api/tasks');
+    if (!response.ok) throw new Error('无法加载运行记录');
+    const data = await response.text();
+    // Do not replace pending lazy images every ten seconds during a slow reset.
+    if(data!==lastData){
+      lastData=data;tasks=JSON.parse(data);
+      options('job',[...new Set(tasks.flatMap(t=>t.jobs))].sort());
+      // Keep a selected profile when changing ability or Job, even when that
+      // narrower range has no completed run for it.
+      options('model',modelLabels(tasks.flatMap(t=>t.results)));
+      if (!initialized) { restoreFilters(); initialized = true; }
+      render();
+    }
+    $('updated').textContent = '更新于 '+new Date().toLocaleTimeString();
+  } catch (error) { $('updated').textContent = error.message; }
+}
+for (const id of ['job','model','ability']) $(id).onchange = ()=>changeFilters();
+$('search').oninput = ()=>changeFilters(true);
+$('all-domains').onclick = ()=>{ $('ability').value=''; changeFilters(); };
+$('domains').onclick = event=>{
+  const button = event.target.closest('[data-domain]');
+  if (button) { $('ability').value=button.dataset.domain; changeFilters(); }
+};
+window.addEventListener('popstate',()=>{restoreFilters();render();});
+$('refresh').onclick = ()=>{lastData=null;refresh();};
+await refresh(); setInterval(()=>{if(!document.hidden)refresh();},10000);
+</script>
+</body>
+</html>

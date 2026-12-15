@@ -1,0 +1,76 @@
+[
+  {
+    "action": "pick",
+    "hand": "left",
+    "x": 0.311,
+    "y": 0.45
+  },
+  {
+    "action": "move",
+    "hand": "left",
+    "lift": 32.5,
+    "roll": -90,
+    "duration": 2
+  },
+  {
+    "action": "move",
+    "hand": "left",
+    "right": 63,
+    "lift": -40,
+    "duration": 2
+  },
+  {
+    "action": "pick",
+    "hand": "right",
+    "x": 0.705,
+    "y": 0.544
+  },
+  {
+    "action": "move",
+    "hand": "right",
+    "lift": 32.5,
+    "roll": 90,
+    "duration": 2
+  },
+  {
+    "action": "move",
+    "hand": "right",
+    "right": -63,
+    "lift": -40,
+    "duration": 2
+  },
+  {
+    "action": "move",
+    "hand": "left",
+    "right": 47,
+    "lift": 7.5,
+    "roll": 90,
+    "duration": 4
+  },
+  {
+    "action": "move",
+    "hand": "right",
+    "right": 48.5,
+    "lift": 38.2,
+    "roll": -60,
+    "duration": 2
+  },
+  {
+    "action": "move",
+    "hand": "right",
+    "lift": -37.5,
+    "duration": 2
+  },
+  {
+    "action": "release",
+    "hand": "right"
+  },
+  {
+    "action": "release",
+    "hand": "left"
+  },
+  {
+    "action": "wait",
+    "duration": 8
+  }
+]

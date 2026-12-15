@@ -1,0 +1,223 @@
+--- parry3d-0.25.3-original/src/shape/convex_polyhedron.rs
++++ parry3d-0.25.3-full-facet/src/shape/convex_polyhedron.rs
+@@ -972,9 +972,13 @@
+ 
+         let face = &self.faces[best_fid];
+         let i1 = face.first_vertex_or_edge;
+-        // TODO: if there are more than 4 vertices, we need to select four vertices that maximize the area.
+-        let num_vertices = face.num_vertices_or_edges.min(4);
++        // Preserve the complete original facet and its real feature identities.
++        // Truncating to consecutive vertices omits part of the bearing surface.
++        let num_vertices = face.num_vertices_or_edges;
+         let i2 = i1 + num_vertices;
++        out_feature.vertices.resize((num_vertices as usize).max(4), Point::origin());
++        out_feature.vids.resize((num_vertices as usize).max(4), PackedFeatureId::UNKNOWN);
++        out_feature.eids.resize((num_vertices as usize).max(4), PackedFeatureId::UNKNOWN);
+ 
+         for (i, (vid, eid)) in self.vertices_adj_to_face[i1 as usize..i2 as usize]
+             .iter()
+--- parry3d-0.25.3-original/src/shape/cuboid.rs
++++ parry3d-0.25.3-full-facet/src/shape/cuboid.rs
+@@ -345,9 +345,9 @@
+         let fid = iamax + sign_index * 3 + 10;
+ 
+         PolygonalFeature {
+-            vertices,
+-            vids: PackedFeatureId::vertices(vids),
+-            eids: PackedFeatureId::edges(eids),
++            vertices: vertices.into(),
++            vids: PackedFeatureId::vertices(vids).into(),
++            eids: PackedFeatureId::edges(eids).into(),
+             fid: PackedFeatureId::face(fid as u32),
+             num_vertices: 4,
+         }
+--- parry3d-0.25.3-original/src/shape/polygonal_feature3d.rs
++++ parry3d-0.25.3-full-facet/src/shape/polygonal_feature3d.rs
+@@ -6,28 +6,33 @@
+ use crate::utils::WBasis;
+ use na::Point2;
+ 
++#[cfg(feature = "alloc")]
++type FeatureStorage<T> = alloc::vec::Vec<T>;
++#[cfg(not(feature = "alloc"))]
++type FeatureStorage<T> = [T; 4];
++
+ /// A polygonal feature representing the local polygonal approximation of
+ /// a vertex, face, or edge of a convex shape.
+ #[derive(Debug, Clone)]
+ pub struct PolygonalFeature {
+-    /// Up to four vertices forming this polygonal feature.
+-    pub vertices: [Point<Real>; 4],
++    /// Vertices forming this polygonal feature; complete convex faces with alloc.
++    pub vertices: FeatureStorage<Point<Real>>,
+     /// The feature IDs of this polygon's vertices.
+-    pub vids: [PackedFeatureId; 4],
++    pub vids: FeatureStorage<PackedFeatureId>,
+     /// The feature IDs of this polygon's edges.
+-    pub eids: [PackedFeatureId; 4],
++    pub eids: FeatureStorage<PackedFeatureId>,
+     /// The feature ID of this polygonal feature.
+     pub fid: PackedFeatureId,
+-    /// The number of vertices on this polygon (must be <= 4).
++    /// The number of active vertices in the storage.
+     pub num_vertices: usize,
+ }
+ 
+ impl Default for PolygonalFeature {
+     fn default() -> Self {
+         Self {
+-            vertices: [Point::origin(); 4],
+-            vids: [PackedFeatureId::UNKNOWN; 4],
+-            eids: [PackedFeatureId::UNKNOWN; 4],
++            vertices: [Point::origin(); 4].into(),
++            vids: [PackedFeatureId::UNKNOWN; 4].into(),
++            eids: [PackedFeatureId::UNKNOWN; 4].into(),
+             fid: PackedFeatureId::UNKNOWN,
+             num_vertices: 0,
+         }
+@@ -37,9 +42,9 @@
+ impl From<Triangle> for PolygonalFeature {
+     fn from(tri: Triangle) -> Self {
+         Self {
+-            vertices: [tri.a, tri.b, tri.c, tri.c],
+-            vids: PackedFeatureId::vertices([0, 1, 2, 2]),
+-            eids: PackedFeatureId::edges([0, 1, 2, 2]),
++            vertices: [tri.a, tri.b, tri.c, tri.c].into(),
++            vids: PackedFeatureId::vertices([0, 1, 2, 2]).into(),
++            eids: PackedFeatureId::edges([0, 1, 2, 2]).into(),
+             fid: PackedFeatureId::face(0),
+             num_vertices: 3,
+         }
+@@ -49,9 +54,9 @@
+ impl From<Segment> for PolygonalFeature {
+     fn from(seg: Segment) -> Self {
+         Self {
+-            vertices: [seg.a, seg.b, seg.b, seg.b],
+-            vids: PackedFeatureId::vertices([0, 1, 1, 1]),
+-            eids: PackedFeatureId::edges([0, 0, 0, 0]),
++            vertices: [seg.a, seg.b, seg.b, seg.b].into(),
++            vids: PackedFeatureId::vertices([0, 1, 1, 1]).into(),
++            eids: PackedFeatureId::edges([0, 0, 0, 0]).into(),
+             fid: PackedFeatureId::face(0),
+             num_vertices: 2,
+         }
+@@ -218,49 +223,15 @@
+         // and contains the origin (this is numerically OK because
+         // we are not working in world-space here).
+         let basis = sep_axis1.orthonormal_basis();
+-        let projected_face1 = [
+-            Point2::new(
+-                face1.vertices[0].coords.dot(&basis[0]),
+-                face1.vertices[0].coords.dot(&basis[1]),
+-            ),
+-            Point2::new(
+-                face1.vertices[1].coords.dot(&basis[0]),
+-                face1.vertices[1].coords.dot(&basis[1]),
+-            ),
+-            Point2::new(
+-                face1.vertices[2].coords.dot(&basis[0]),
+-                face1.vertices[2].coords.dot(&basis[1]),
+-            ),
+-            Point2::new(
+-                face1.vertices[3].coords.dot(&basis[0]),
+-                face1.vertices[3].coords.dot(&basis[1]),
+-            ),
+-        ];
+-
+-        let vertices2_1 = [
+-            pos12 * face2.vertices[0],
+-            pos12 * face2.vertices[1],
+-            pos12 * face2.vertices[2],
+-            pos12 * face2.vertices[3],
+-        ];
+-        let projected_face2 = [
+-            Point2::new(
+-                vertices2_1[0].coords.dot(&basis[0]),
+-                vertices2_1[0].coords.dot(&basis[1]),
+-            ),
+-            Point2::new(
+-                vertices2_1[1].coords.dot(&basis[0]),
+-                vertices2_1[1].coords.dot(&basis[1]),
+-            ),
+-            Point2::new(
+-                vertices2_1[2].coords.dot(&basis[0]),
+-                vertices2_1[2].coords.dot(&basis[1]),
+-            ),
+-            Point2::new(
+-                vertices2_1[3].coords.dot(&basis[0]),
+-                vertices2_1[3].coords.dot(&basis[1]),
+-            ),
+-        ];
++        let projected_face1: alloc::vec::Vec<_> = face1.vertices[..face1.num_vertices]
++            .iter()
++            .map(|p| Point2::new(p.coords.dot(&basis[0]), p.coords.dot(&basis[1])))
++            .collect();
++        let vertices2_1: alloc::vec::Vec<_> = face2.vertices[..face2.num_vertices]
++            .iter().map(|p| pos12 * p).collect();
++        let projected_face2: alloc::vec::Vec<_> = vertices2_1.iter()
++            .map(|p| Point2::new(p.coords.dot(&basis[0]), p.coords.dot(&basis[1])))
++            .collect();
+ 
+         // Also find all the vertices located inside of the other projected face.
+         if face2.num_vertices > 2 {
+--- parry3d-0.25.3-original/src/shape/polygonal_feature_map.rs
++++ parry3d-0.25.3-full-facet/src/shape/polygonal_feature_map.rs
+@@ -77,10 +77,10 @@
+             );
+             out_features.vertices[1] =
+                 Point::new(dir2.x * self.radius, self.half_height, dir2.y * self.radius);
+-            out_features.eids = PackedFeatureId::edges([0, 0, 0, 0]);
++            out_features.eids = PackedFeatureId::edges([0, 0, 0, 0]).into();
+             out_features.fid = PackedFeatureId::face(0);
+             out_features.num_vertices = 2;
+-            out_features.vids = PackedFeatureId::vertices([1, 11, 11, 11]);
++            out_features.vids = PackedFeatureId::vertices([1, 11, 11, 11]).into();
+         } else {
+             // We return a square approximation of the cylinder cap.
+             let y = self.half_height.copysign(dir.y);
+@@ -90,15 +90,15 @@
+             out_features.vertices[3] = Point::new(dir2.y * self.radius, y, -dir2.x * self.radius);
+ 
+             if dir.y < 0.0 {
+-                out_features.eids = PackedFeatureId::edges([2, 4, 6, 8]);
++                out_features.eids = PackedFeatureId::edges([2, 4, 6, 8]).into();
+                 out_features.fid = PackedFeatureId::face(9);
+                 out_features.num_vertices = 4;
+-                out_features.vids = PackedFeatureId::vertices([1, 3, 5, 7]);
++                out_features.vids = PackedFeatureId::vertices([1, 3, 5, 7]).into();
+             } else {
+-                out_features.eids = PackedFeatureId::edges([12, 14, 16, 18]);
++                out_features.eids = PackedFeatureId::edges([12, 14, 16, 18]).into();
+                 out_features.fid = PackedFeatureId::face(19);
+                 out_features.num_vertices = 4;
+-                out_features.vids = PackedFeatureId::vertices([11, 13, 15, 17]);
++                out_features.vids = PackedFeatureId::vertices([11, 13, 15, 17]).into();
+             }
+         }
+     }
+@@ -133,10 +133,10 @@
+                 dir2.y * self.radius,
+             );
+             out_features.vertices[1] = Point::new(0.0, self.half_height, 0.0);
+-            out_features.eids = PackedFeatureId::edges([0, 0, 0, 0]);
++            out_features.eids = PackedFeatureId::edges([0, 0, 0, 0]).into();
+             out_features.fid = PackedFeatureId::face(0);
+             out_features.num_vertices = 2;
+-            out_features.vids = PackedFeatureId::vertices([1, 11, 11, 11]);
++            out_features.vids = PackedFeatureId::vertices([1, 11, 11, 11]).into();
+         } else {
+             // We return a square approximation of the cone cap.
+             let y = -self.half_height;
+@@ -145,10 +145,10 @@
+             out_features.vertices[2] = Point::new(-dir2.x * self.radius, y, -dir2.y * self.radius);
+             out_features.vertices[3] = Point::new(dir2.y * self.radius, y, -dir2.x * self.radius);
+ 
+-            out_features.eids = PackedFeatureId::edges([2, 4, 6, 8]);
++            out_features.eids = PackedFeatureId::edges([2, 4, 6, 8]).into();
+             out_features.fid = PackedFeatureId::face(9);
+             out_features.num_vertices = 4;
+-            out_features.vids = PackedFeatureId::vertices([1, 3, 5, 7]);
++            out_features.vids = PackedFeatureId::vertices([1, 3, 5, 7]).into();
+         }
+     }
+ }

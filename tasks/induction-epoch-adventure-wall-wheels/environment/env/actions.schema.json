@@ -1,0 +1,159 @@
+{
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "button"
+        },
+        "depth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0.001,
+          "description": "Seconds for one continuous monotonic requested target movement; actual button movement may lag, stall or rebound under finite force. If omitted, uses the public requested controller duration (reset default1s)."
+        }
+      },
+      "required": [
+        "action",
+        "depth"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "wheels"
+        },
+        "angle": {
+          "type": "number"
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0.001,
+          "description": "Seconds for one continuous monotonic move. If omitted, uses the public controller move duration (reset default1s)."
+        }
+      },
+      "required": [
+        "action",
+        "angle"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "yoshi"
+        },
+        "angle": {
+          "type": "number"
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0.001,
+          "description": "Seconds for one continuous monotonic move. If omitted, uses the public controller move duration (reset default1s)."
+        }
+      },
+      "required": [
+        "action",
+        "angle"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "wait"
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0.001,
+          "description": "Seconds of elapsed physics with controller targets held, including finite button-force hold."
+        }
+      },
+      "required": [
+        "action",
+        "duration"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "look"
+        },
+        "horizontal": {
+          "type": "number"
+        },
+        "vertical": {
+          "type": "number"
+        },
+        "zoom": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "front"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "select_control"
+        },
+        "control": {
+          "enum": [
+            "brown-button",
+            "wheel-knob",
+            "yoshi-knob",
+            "none"
+          ]
+        }
+      },
+      "required": [
+        "action",
+        "control"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "movement_duration"
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0.001,
+          "description": "Visible shared duration in seconds for subsequent control moves that omit duration. This setting alone moves nothing."
+        }
+      },
+      "required": [
+        "action",
+        "duration"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

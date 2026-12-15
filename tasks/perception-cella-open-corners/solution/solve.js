@@ -1,0 +1,4 @@
+import * as THREE from 'three';
+const L=[100,90,80,70,60],Y=[0,-12,14,-16,10];
+const plan=[];for(let i=0;i<5;i++){plan.push(['pick',i]);if(i===0)plan.push(['move',i,[0,50,0]]);else{plan.push(['move',i,[i*18,135,i*18]]);plan.push(['move',i,[i*18,i*5+L[i]/2+.1,i*18]]);}plan.push(['release']);}plan.push(['wait']);
+export default{next(s,c){const p=plan[c.step-1];if(!p)return null;if(p[0]==='release')return{action:'release'};if(p[0]==='wait')return{action:'wait',duration:2};const o=s.objects[`shell_${p[1]+1}`];if(p[0]==='pick')return{action:'pick',x:o.pixel.x/960,y:o.pixel.y/720};const target=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Y[p[1]]*Math.PI/180),d=new THREE.Euler().setFromQuaternion(target.multiply(new THREE.Quaternion(...o.quaternion).invert()),'YXZ');return{action:'move',right:p[2][0]-o.position[0],lift:p[2][1]-o.position[1],away:o.position[2]-p[2][2],pitch:d.x*180/Math.PI,yaw:d.y*180/Math.PI,roll:d.z*180/Math.PI,duration:3};}};

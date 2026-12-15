@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "tilt"
+        },
+        "pitch": {
+          "type": "number",
+          "description": "Absolute held-bowl X angle in degrees. At level, positive pitch slopes toward the front (south)."
+        },
+        "roll": {
+          "type": "number",
+          "description": "Absolute held-bowl Z angle in degrees. At level, positive roll slopes left (west)."
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Seconds for a continuous rotation to the target pitch and roll. Longer times turn more slowly."
+        }
+      },
+      "required": [
+        "action",
+        "pitch",
+        "roll",
+        "duration"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "wait"
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "action",
+        "duration"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "look"
+        },
+        "horizontal": {
+          "type": "number",
+          "description": "Orbit degrees."
+        },
+        "vertical": {
+          "type": "number",
+          "description": "Elevation degrees."
+        },
+        "zoom": {
+          "type": "number",
+          "description": "Millimetres closer."
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "front"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "select",
+          "description": "Select the held bowl for ordinary mouse dragging; no physical motion or elapsed time."
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Optional time in seconds for subsequent ordinary mouse drag rotations; changes only this control setting, with no physical motion or elapsed time."
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

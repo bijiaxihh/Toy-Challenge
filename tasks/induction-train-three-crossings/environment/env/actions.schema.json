@@ -1,0 +1,1 @@
+{"type":"object","properties":{"action":{"enum":["accelerate","brake","coast","wait"],"description":"Set the persistent motor mode, or wait without changing it."}},"required":["action"],"additionalProperties":false}

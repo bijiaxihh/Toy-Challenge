@@ -1,0 +1,111 @@
+[
+  {
+    "action": "pick",
+    "x": 0.4958672368205598,
+    "y": 0.5977964389461908
+  },
+  {
+    "action": "move",
+    "lift": 90,
+    "duration": 2
+  },
+  {
+    "action": "move",
+    "right": -64.93,
+    "lift": -7.49,
+    "away": 210,
+    "duration": 3
+  },
+  {
+    "action": "move",
+    "right": -0.0,
+    "lift": -64.1,
+    "away": -0.0,
+    "duration": 2
+  },
+  {
+    "action": "release"
+  },
+  {
+    "action": "pick",
+    "x": 0.35525288187308035,
+    "y": 0.584998264948284
+  },
+  {
+    "action": "move",
+    "lift": 90,
+    "roll": -2.161,
+    "duration": 2
+  },
+  {
+    "action": "move",
+    "right": 81.65,
+    "lift": 5.02,
+    "away": 210,
+    "duration": 3
+  },
+  {
+    "action": "move",
+    "right": -0.0,
+    "lift": -58.36,
+    "away": -0.0,
+    "duration": 2
+  },
+  {
+    "action": "release"
+  },
+  {
+    "action": "pick",
+    "x": 0.638052139804427,
+    "y": 0.6236252066338888
+  },
+  {
+    "action": "move",
+    "lift": 90,
+    "roll": -2.161,
+    "duration": 2
+  },
+  {
+    "action": "move",
+    "right": -206.5,
+    "lift": 5.02,
+    "away": 210,
+    "duration": 3
+  },
+  {
+    "action": "move",
+    "right": 0.0,
+    "lift": -66.84,
+    "away": -0.0,
+    "duration": 2
+  },
+  {
+    "action": "release"
+  },
+  {
+    "action": "pick",
+    "x": 0.15812149015168503,
+    "y": 0.5112919412482239
+  },
+  {
+    "action": "move",
+    "right": 52.41,
+    "lift": 126.37,
+    "away": 135.02,
+    "duration": 3
+  },
+  {
+    "action": "move",
+    "right": -0.01,
+    "lift": -55.01,
+    "away": 0.0,
+    "duration": 2
+  },
+  {
+    "action": "release"
+  },
+  {
+    "action": "wait",
+    "duration": 8
+  }
+]

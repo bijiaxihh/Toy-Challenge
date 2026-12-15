@@ -1,0 +1,109 @@
+[
+  {
+    "action": "look",
+    "horizontal": -18,
+    "vertical": -14,
+    "zoom": 105
+  },
+  {
+    "action": "look",
+    "horizontal": 160,
+    "vertical": 10
+  },
+  {
+    "action": "front"
+  },
+  {
+    "action": "pick",
+    "hand": "right",
+    "x": 0.5741071428571428,
+    "y": 0.536923076923077
+  },
+  {
+    "action": "move",
+    "hand": "right",
+    "lift": 20,
+    "duration": 0.7
+  },
+  {
+    "action": "pick",
+    "hand": "right",
+    "x": 0.5580357142857143,
+    "y": 0.4846153846153846,
+    "add": true
+  },
+  {
+    "action": "move",
+    "hand": "right",
+    "right": 10,
+    "duration": 0.7
+  },
+  {
+    "action": "release",
+    "hand": "left"
+  },
+  {
+    "action": "pick",
+    "hand": "left",
+    "x": 0.5125,
+    "y": 0.5446153846153846
+  },
+  {
+    "action": "release",
+    "hand": "right",
+    "slot": 2
+  },
+  {
+    "action": "move",
+    "hand": "right",
+    "right": 3,
+    "lift": -6,
+    "away": 0,
+    "pitch": 0,
+    "yaw": 0,
+    "roll": -30,
+    "duration": 1
+  },
+  {
+    "action": "move",
+    "hand": "right",
+    "right": 1,
+    "lift": -8,
+    "away": 0,
+    "pitch": 0,
+    "yaw": 0,
+    "roll": -30,
+    "duration": 1
+  },
+  {
+    "action": "move",
+    "hand": "right",
+    "right": -3,
+    "lift": -9,
+    "away": 0,
+    "pitch": 0,
+    "yaw": 0,
+    "roll": -30,
+    "duration": 1
+  },
+  {
+    "action": "move",
+    "hand": "right",
+    "right": 0,
+    "lift": 60,
+    "away": 0,
+    "duration": 1
+  },
+  {
+    "action": "move",
+    "hand": "right",
+    "right": 90,
+    "lift": 0,
+    "away": 0,
+    "duration": 1
+  },
+  {
+    "action": "release",
+    "hand": "right"
+  }
+]

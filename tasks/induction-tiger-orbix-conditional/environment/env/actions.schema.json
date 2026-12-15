@@ -1,0 +1,166 @@
+{
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "wait"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "release"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "tap"
+        },
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "action",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "grasp"
+        },
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "action",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "move"
+        },
+        "dx": {
+          "type": "number",
+          "minimum": -20,
+          "maximum": 20
+        },
+        "dy": {
+          "type": "number",
+          "minimum": -20,
+          "maximum": 20
+        },
+        "dz": {
+          "type": "number",
+          "minimum": -20,
+          "maximum": 20
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "rotate"
+        },
+        "axis_x": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "axis_y": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "axis_z": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "degrees": {
+          "type": "number",
+          "minimum": -720,
+          "maximum": 720
+        }
+      },
+      "required": [
+        "action",
+        "axis_x",
+        "axis_y",
+        "axis_z",
+        "degrees"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "look"
+        },
+        "yaw": {
+          "type": "number"
+        },
+        "elev": {
+          "type": "number",
+          "minimum": -89,
+          "maximum": 89
+        },
+        "distance": {
+          "type": "number",
+          "minimum": 6,
+          "maximum": 30
+        }
+      },
+      "required": [
+        "action",
+        "yaw",
+        "elev"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

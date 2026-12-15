@@ -1,0 +1,393 @@
+{
+  "reconstruction": "D2 single-view source-return repair, explicit approximation, not original source CAD",
+  "units": "mm",
+  "axes": {
+    "x": "world right",
+    "y": "up",
+    "z": "toward initial viewer"
+  },
+  "route": {
+    "vertices": [
+      [
+        -161.68418432672127,
+        75,
+        84.6549244394871
+      ],
+      [
+        3.7808134101398156,
+        75,
+        97.80224130347324
+      ],
+      [
+        1.053724872462852,
+        85,
+        93.90755524418061
+      ],
+      [
+        -86.0377667457642,
+        85,
+        88.08239718764673
+      ],
+      [
+        -57.69853144198608,
+        145,
+        51.84336059200491
+      ],
+      [
+        22.079500696108756,
+        145,
+        48.96726286521983
+      ],
+      [
+        81.03085103043942,
+        145,
+        -49.90339720026502
+      ],
+      [
+        92.63279717856885,
+        120,
+        -76.9202708250121
+      ],
+      [
+        15.28276671410664,
+        120,
+        -68.83318055204097
+      ],
+      [
+        12.065067455419374,
+        120,
+        -80.40231851711516
+      ],
+      [
+        90.23424996417059,
+        120,
+        -89.06298522643733
+      ],
+      [
+        113.66937540648871,
+        120,
+        -158.45751847988404
+      ],
+      [
+        116.18508544265306,
+        75,
+        -151.37781861495262
+      ],
+      [
+        168.9632392453887,
+        65,
+        -9.75182522844521
+      ]
+    ],
+    "wire_radius": 1.5,
+    "bend_centerline_radius": 4,
+    "mount": "both endpoints attached to original-style ball/posts on fixed base; not movable during the round"
+  },
+  "base": {
+    "size": [
+      400,
+      15,
+      300
+    ],
+    "top_y": 0
+  },
+  "terminal_balls": {
+    "radius": 26,
+    "centers": [
+      [
+        -161.68418432672127,
+        75,
+        84.6549244394871
+      ],
+      [
+        168.9632392453887,
+        65,
+        -9.75182522844521
+      ]
+    ],
+    "colors": [
+      "blue",
+      "green"
+    ]
+  },
+  "wand": {
+    "closed_ring_assumption": "continuous ring contour in PDF; no claim exact original opening recovered; frozen before any trial",
+    "ring_centerline_radius": 15,
+    "wire_radius": 1.5,
+    "shaft_from_ring_center": [
+      0,
+      -16.5,
+      0
+    ],
+    "shaft_end": [
+      0,
+      -53,
+      0
+    ],
+    "shaft_radius": 1.5,
+    "handle_center": [
+      0,
+      -64,
+      0
+    ],
+    "handle_length": 22,
+    "handle_radius": 5,
+    "local_ring_plane": "XY, normal +Z",
+    "grip_local": [
+      0,
+      -64,
+      0
+    ]
+  },
+  "stage": {
+    "start_held": true,
+    "hand": "right",
+    "start_orientation": "ring normal parallel to local route tangent; handle projects toward the table without initial collision; exact orientation frozen after a geometric reset check, not private settling",
+    "finish": "last 30 mm of route before the green ball surface; region painted green in scene",
+    "direction": "from start along vertex order toward green end",
+    "no_hidden_checkpoints": true,
+    "start_segment": [
+      "L2",
+      "L3"
+    ],
+    "start_fraction_on_segment": 0.5,
+    "pictured_ring_pixel": [
+      216,
+      190
+    ],
+    "chosen_ring_pixel": [
+      216,
+      191
+    ]
+  },
+  "electrical_lead_approximation": {
+    "length_mm": 800,
+    "mode": "visible slack insulated lead; mechanically negligible approximation under review, not an asserted reconstruction of original cable dynamics",
+    "limit": "cannot be used to pull or guide wand; no invisible course follower; reviewer must reject approximation if selected sweep requires taut lead or trapped lead passage"
+  },
+  "motion": {
+    "pivot": "actual handle grip",
+    "translation": "linear grip displacement",
+    "rotation": "world-axis delta combined in published fixed order, continuous interpolation",
+    "sweep": "all ring/shaft/handle finite shapes including interior times; contact stops and buzzes if conductive",
+    "units": "mm/degrees/seconds",
+    "artificial_step_cap": false
+  },
+  "contact_rule_reconstruction": {
+    "conductive_contact": "ring or exposed metal shaft against any route segment ends attempt with visible buzz",
+    "other_collision": "finite handle/base/terminal bodies block motion; cannot tunnel",
+    "reset": "host reset restores same public stage and preserves budget/history"
+  },
+  "source_limits": [
+    "Hidden depth, scale, ring radius/closure and stage were unavailable; all numeric values above are new disclosed reconstruction choices from visible proportions.",
+    "No maker age or original 49-step equivalence claimed.",
+    "Geometry must not be changed to lower model success or remove legal simple strategies."
+  ],
+  "source_registration": {
+    "projection": "orthographic",
+    "bearing_degrees": 35,
+    "elevation_degrees": 32,
+    "scale_pixels_per_mm": 1.0,
+    "origin_pixels": [
+      315.0,
+      280.0
+    ],
+    "equations": [
+      "u=315+cos(35deg)*x-sin(35deg)*z",
+      "v=280+sin(35deg)*sin(32deg)*x-cos(32deg)*y+cos(35deg)*sin(32deg)*z"
+    ],
+    "landmarks": [
+      {
+        "name": "B",
+        "pixel": [
+          134,
+          204
+        ],
+        "assumed_y_mm": 75,
+        "xyz_mm": [
+          -161.68418432672127,
+          75,
+          84.6549244394871
+        ]
+      },
+      {
+        "name": "L1a",
+        "pixel": [
+          262,
+          260
+        ],
+        "assumed_y_mm": 75,
+        "xyz_mm": [
+          3.7808134101398156,
+          75,
+          97.80224130347324
+        ]
+      },
+      {
+        "name": "L1b",
+        "pixel": [
+          262,
+          249
+        ],
+        "assumed_y_mm": 85,
+        "xyz_mm": [
+          1.053724872462852,
+          85,
+          93.90755524418061
+        ]
+      },
+      {
+        "name": "L2",
+        "pixel": [
+          194,
+          220
+        ],
+        "assumed_y_mm": 85,
+        "xyz_mm": [
+          -86.0377667457642,
+          85,
+          88.08239718764673
+        ]
+      },
+      {
+        "name": "L3",
+        "pixel": [
+          238,
+          162
+        ],
+        "assumed_y_mm": 145,
+        "xyz_mm": [
+          -57.69853144198608,
+          145,
+          51.84336059200491
+        ]
+      },
+      {
+        "name": "J",
+        "pixel": [
+          305,
+          185
+        ],
+        "assumed_y_mm": 145,
+        "xyz_mm": [
+          22.079500696108756,
+          145,
+          48.96726286521983
+        ]
+      },
+      {
+        "name": "C",
+        "pixel": [
+          410,
+          160
+        ],
+        "assumed_y_mm": 145,
+        "xyz_mm": [
+          81.03085103043942,
+          145,
+          -49.90339720026502
+        ]
+      },
+      {
+        "name": "R2",
+        "pixel": [
+          435,
+          173
+        ],
+        "assumed_y_mm": 120,
+        "xyz_mm": [
+          92.63279717856885,
+          120,
+          -76.9202708250121
+        ]
+      },
+      {
+        "name": "R1a",
+        "pixel": [
+          367,
+          153
+        ],
+        "assumed_y_mm": 120,
+        "xyz_mm": [
+          15.28276671410664,
+          120,
+          -68.83318055204097
+        ]
+      },
+      {
+        "name": "R1b",
+        "pixel": [
+          371,
+          147
+        ],
+        "assumed_y_mm": 120,
+        "xyz_mm": [
+          12.065067455419374,
+          120,
+          -80.40231851711516
+        ]
+      },
+      {
+        "name": "R3",
+        "pixel": [
+          440,
+          167
+        ],
+        "assumed_y_mm": 120,
+        "xyz_mm": [
+          90.23424996417059,
+          120,
+          -89.06298522643733
+        ]
+      },
+      {
+        "name": "R4",
+        "pixel": [
+          499,
+          144
+        ],
+        "assumed_y_mm": 120,
+        "xyz_mm": [
+          113.66937540648871,
+          120,
+          -158.45751847988404
+        ]
+      },
+      {
+        "name": "R5",
+        "pixel": [
+          497,
+          186
+        ],
+        "assumed_y_mm": 75,
+        "xyz_mm": [
+          116.18508544265306,
+          75,
+          -151.37781861495262
+        ]
+      },
+      {
+        "name": "G",
+        "pixel": [
+          459,
+          272
+        ],
+        "assumed_y_mm": 65,
+        "xyz_mm": [
+          168.9632392453887,
+          65,
+          -9.75182522844521
+        ]
+      }
+    ],
+    "limits": "one coherent projection chosen for registration; perspective and unseen depth are not recovered measurements"
+  },
+  "depth_approximation": {
+    "incoming_J_C_y": 145,
+    "return_R2_R1_R3_R4_y": 120,
+    "transition": "continuous C to R2",
+    "fixed_gap_y_mm": 25,
+    "occlusion_order": "J-C nearer viewer than R2-R1 and R1-R3 at projected crossings; low-confidence engineering choice, not source measurement",
+    "choice_reason": "two upper levels, no alternating bumps; 25 mm is round toy-scale separation (8.33 wire diameters, 0.83 hoop outer centerline diameter), fixed before implementation/reference/model trials; not minimum feasible gap search"
+  }
+}

@@ -1,0 +1,19 @@
+import{engine,vec,q,position,THREE}from'./engine.js';
+const COLORS={ghost:'#f7f4e9',chair:'#c6353b',bottle:'#318650',book:'#2e669b',mouse:'#a3a9ad'},REST={ghost:28,chair:22,bottle:28,book:8,mouse:11};
+function shape(e,o,id){
+ if(id==='ghost'){e.cylinder(o,17,32,[0,-12,0]);e.capsule(o,16,0,[0,13,0]);}
+ if(id==='bottle'){e.cylinder(o,13,34,[0,-10,0]);e.cylinder(o,7,23,[0,18,0]);e.cylinder(o,8,5,[0,31,0]);}
+ if(id==='book'){e.box(o,[34,16,44]);e.box(o,[30,9,40],[1,0,0],q(),'#e8dfc5');}
+ if(id==='chair'){e.box(o,[44,12,38],[0,0,0]);e.box(o,[44,39,10],[0,15,-15]);for(const x of[-17,17]){e.box(o,[10,20,35],[x,6,0]);for(const z of[-13,13])e.box(o,[8,16,8],[x,-14,z]);}}
+ if(id==='mouse'){e.capsule(o,11,20,[0,0,0],q(0,0,90));for(const x of[-12,-3])e.capsule(o,6,0,[x,8,5]);e.capsule(o,2,25,[24,0,-4],q(0,0,75),'#d26c79');}
+ if(id==='mouse'||id==='ghost'){for(const x of(id==='ghost'?[-6,6]:[-13])){const m=new THREE.Mesh(new THREE.SphereGeometry(.0017,12,8),new THREE.MeshStandardMaterial({color:'#25282a'}));m.position.set(x/1000,id==='ghost'?.017:.004,id==='ghost'?.014:.009);m.userData.piece=id;o.group.add(m);}}
+}
+function buildCard(e,objects,left,right,correct,wrongColor){const s=new THREE.Scene();s.background=new THREE.Color('#f4cd61');s.add(new THREE.HemisphereLight('#fff','#998875',2));const l=new THREE.DirectionalLight('#fff',3);l.position.set(.3,.8,.6);s.add(l);for(const[id,x,col]of[[left,-38,left===correct?null:wrongColor],[right,38,right===correct?null:wrongColor]]){const c=objects[id].group.clone(true);c.position.set(x/1000,REST[id]/1000,0);c.quaternion.copy(q());if(col)c.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.color.set(col);}});s.add(c);}const c=new THREE.OrthographicCamera(-.083,.083,.073,-.073,.01,2);c.position.set(.2,.16,.6);c.lookAt(0,.028,0);const rt=new THREE.WebGLRenderTarget(420,370);e.renderer.setRenderTarget(rt);e.renderer.render(s,c);e.renderer.setRenderTarget(null);return rt;}
+export default{id:'perception-zoch-ghost-blitz',canvas:[960,720],async create({canvas,seed}){
+ const e=await engine(canvas,{physicsScale:1000,physicsStep:1/960,solverIterations:32,contactFrequency:100,softCcdPrediction:2,maxPenetrationMm:1,auditInterval:1/30,translation:180,rotation:90,moveTime:1,catchup:.3,releaseTime:.8,stableTime:.1,normalizedPick:true,oneHand:true,handForce:5,handTorque:.06,handFrequency:40,density:600,friction:.6,tableX:650,tableZ:450,cameraTarget:[15,50,0],distance:690,elevation:35,azimuth:7});
+ const o={},ids=Object.keys(COLORS);for(let i=0;i<5;i++){const a=i*Math.PI*2/5-1.2,id=ids[i];o[id]=e.object(id,COLORS[id],[Math.cos(a)*105,REST[id],Math.sin(a)*75+25]);shape(e,o[id],id);}
+ const pairs=[['bottle','book'],['ghost','chair'],['mouse','bottle'],['chair','book']],matching=seed%2===0?[1,0,0,1]:[0,1,1,0],order=pairs.map((p,i)=>p[matching[i]]);let round=0,pending=false;const cards=pairs.map(([left,right],i)=>{const correct=order[i],wrong=left===correct?right:left;return buildCard(e,o,left,right,correct,COLORS[ids[(ids.indexOf(wrong)+1)%5]]);});
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:cards[0].texture,depthTest:true}));sp.position.set(.205,.17,-.12);sp.scale.set(.19,.167,1);e.scene.add(sp);
+ e.stepHook=()=>{if(round>=4)return;const h=Object.values(e.hands).find(Boolean);if(h&&position(o[h.id]).y>REST[h.id]+45){if(h.id!==order[round]){e.fail('wrong object lifted');return;}pending=true;}if(pending&&e.empty()){round++;pending=false;if(round<4)sp.material.map=cards[round].texture;else sp.visible=false;}};
+ e.goal=()=>round===4&&e.empty();e.diagnostics=()=>({cardIndex:round,cardTarget:order[round]??null,selected:pending});e.publicText=()=>null;e.simulate(1);const destroy=e.interface.destroy;e.interface.destroy=()=>{cards.forEach(c=>c.dispose());sp.material.dispose();destroy();};return e.interface;
+}};
