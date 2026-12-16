@@ -1,4 +1,4 @@
-// Public reference: one ordinary schema-validated Action per next(), 20 total.
+// Public reference: one ordinary schema-validated Action per next(), 19 total.
 // It computes action parameters from snapshots; the task physics executes them.
 const mul=(a,b)=>{const [x,y,z,w]=a,[X,Y,Z,W]=b;return [w*X+x*W+y*Z-z*Y,w*Y-x*Z+y*W+z*X,w*Z+x*Y-y*X+z*W,w*W-x*X-y*Y-z*Z];};
 const turn=(p,q)=>mul(mul(q,[...p,0]),[-q[0],-q[1],-q[2],q[3]]).slice(0,3);
@@ -12,22 +12,21 @@ const pick=(s,id,hand='right')=>({action:'pick',x:s.objects[id].pixel.x/960,y:s.
 function move(s,id,target,duration,extra={}){const o=s.objects[id];return {action:'move',right:target.p[0]-o.position[0],lift:target.p[1]-o.position[1],away:o.position[2]-target.p[2],...inverseAngles(o.quaternion,target.q),duration,...extra};}
 export default {next(s,c){
  const i=c.step;
- if(i===1)return {action:'wait',duration:5};
- if(i===2)return pick(s,'red-ascending-curve','left');
- if(i===3){const low=endpoint(s,'wood-curve-3',1),high=endpoint(s,'red-ascending-curve',0);return {action:'move',right:Math.sqrt(209.5**2-(high[2]-low[2])**2)-(high[0]-low[0]),duration:1,hand:'left'};}
- if(i===4)return pick(s,'wood-incline-loose');
- if(i===5)return {action:'move',lift:110,duration:.6,hand:'right'};
- if(i===6){const t=trackTarget(s);t.p[1]=55;return move(s,'wood-incline-loose',t,1.2,{hand:'right'});}
- if(i===7){const t=trackTarget(s);t.p[1]+=.1;return move(s,'wood-incline-loose',t,1.2,{hand:'right'});}
- if(i===8)return {action:'release',hand:'right'};
- if(i===9)return {action:'release',hand:'left'};
- if(i===10)return {action:'wait',duration:1};
- if(i===11){if(!s.railway.closedLoop)return null;return pick(s,'cargo-wagon');}
- if(i===12)return {action:'move',lift:160,...inverseAngles(s.objects['cargo-wagon'].quaternion,wagonTarget(s).q),duration:1.2};
- if(i===13){const t=wagonTarget(s);t.p[1]+=50;return move(s,'cargo-wagon',t,1.5);}
- if(i===14)return move(s,'cargo-wagon',wagonTarget(s),1.2);
- if(i>=15&&i<=18)return move(s,'cargo-wagon',wagonTarget(s,[-26,0,25,50][i-15]),1);
- if(i===19)return {action:'release'};
- if(i===20)return {action:'wait',duration:2};
+ if(i===1)return pick(s,'red-ascending-curve','left');
+ if(i===2){const low=endpoint(s,'wood-curve-3',1),high=endpoint(s,'red-ascending-curve',0);return {action:'move',right:Math.sqrt(209.5**2-(high[2]-low[2])**2)-(high[0]-low[0]),duration:1,hand:'left'};}
+ if(i===3)return pick(s,'wood-incline-loose');
+ if(i===4)return {action:'move',lift:110,duration:.6,hand:'right'};
+ if(i===5){const t=trackTarget(s);t.p[1]=55;return move(s,'wood-incline-loose',t,1.2,{hand:'right'});}
+ if(i===6){const t=trackTarget(s);t.p[1]+=.1;return move(s,'wood-incline-loose',t,1.2,{hand:'right'});}
+ if(i===7)return {action:'release',hand:'right'};
+ if(i===8)return {action:'release',hand:'left'};
+ if(i===9)return {action:'wait',duration:1};
+ if(i===10){if(!s.railway.closedLoop)return null;return pick(s,'cargo-wagon');}
+ if(i===11)return {action:'move',lift:160,...inverseAngles(s.objects['cargo-wagon'].quaternion,wagonTarget(s).q),duration:1.2};
+ if(i===12){const t=wagonTarget(s);t.p[1]+=50;return move(s,'cargo-wagon',t,1.5);}
+ if(i===13)return move(s,'cargo-wagon',wagonTarget(s),1.2);
+ if(i>=14&&i<=17)return move(s,'cargo-wagon',wagonTarget(s,[-26,0,25,50][i-14]),1);
+ if(i===18)return {action:'release'};
+ if(i===19)return {action:'wait',duration:2};
  return null;
 }};

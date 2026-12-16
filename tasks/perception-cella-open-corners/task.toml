@@ -2,7 +2,7 @@ version = "1.0"
 
 [task]
 name = "arkevo/perception-cella-open-corners"
-authors = [{ name = "Tongxu Luo" }, { name = "Jiaxi Bi" }, { name = "Zilong Huang" }, { name = "Yuxuan Cheng" }, { name = "Chenglong Shi" }, { name = "Yuxin Chen" }, { name = "Yi Zhang" }, { name = "Minghao Wu" }, { name = "Longtai Xie" }, { name = "Fei Xiong" }, { name = "Benyou Wang" }, { name = "Zhengyang Tang" }, { name = "Qi Gu" }]
+authors = [{ name = "Tongxu Luo" }, { name = "Jiaxi Bi" }, { name = "Zilong Huang" }, { name = "Yuxuan Cheng" }, { name = "Chenglong Shi" }, { name = "Yuxin Chen" }, { name = "Yi Zhang" }, { name = "Minghao Wu" }, { name = "Ziang Ye" }, { name = "Tianjie Ju" }, { name = "Aiden Lin" }, { name = "Guo Zhu" }, { name = "Chenming Xu" }, { name = "Hejia Zhang" }, { name = "Shengnan Chen" }, { name = "Yibo Zhang" }, { name = "Shuyi Zhang" }, { name = "Hao Qin" }, { name = "Fan Bu" }, { name = "Longtai Xie" }, { name = "Xiaotong Zhang" }, { name = "Fei Xiong" }, { name = "Benyou Wang" }, { name = "Zhengyang Tang" }, { name = "Xierui Song" }]
 description = "Cella · Five open corners"
 keywords = ["toy-challenge", "perception", "action-clock", "visual-agent"]
 
@@ -35,7 +35,6 @@ env = { TOY_ORACLE_TOKEN = "toy-challenge-oracle-secret" }
 timeout_sec = 1800.0
 
 [environment]
-docker_image = "ghcr.io/bijiaxihh/toy-challenge-runtime:v1"
 workdir = "/workspace"
 env = { TOY_TASK_ID = "current", TOY_SIM_URL = "http://127.0.0.1:8000", TOY_TASK_META = "{\"id\":\"spatial-configuration-cella-open-corners\",\"version\":\"0.2.0\",\"title\":\"Cella · Five open corners\",\"ability\":\"perception\",\"dimension\":\"spatial\",\"clock\":\"action\",\"clocks\":[\"action\"],\"interval\":0.1,\"step_budget\":40,\"action_budget\":-1,\"attempts\":1,\"reset_on_failure\":true,\"settlement_seconds\":30.0}" }
 build_timeout_sec = 600.0

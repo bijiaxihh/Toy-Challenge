@@ -1,17 +1,40 @@
 [
   {
-    "action": "look",
-    "horizontal": -18,
-    "vertical": -14,
-    "zoom": 105
+    "action": "pick",
+    "hand": "right",
+    "x": 0.46,
+    "y": 0.41
   },
   {
-    "action": "look",
-    "horizontal": 160,
-    "vertical": 10
+    "action": "move",
+    "hand": "right",
+    "away": -50,
+    "duration": 1.0
   },
   {
-    "action": "front"
+    "action": "release",
+    "hand": "right"
+  },
+  {
+    "action": "release",
+    "hand": "left",
+    "slot": 2
+  },
+  {
+    "action": "pick",
+    "hand": "right",
+    "x": 0.35,
+    "y": 0.56
+  },
+  {
+    "action": "move",
+    "hand": "right",
+    "right": -10,
+    "duration": 0.7
+  },
+  {
+    "action": "release",
+    "hand": "right"
   },
   {
     "action": "pick",
@@ -45,8 +68,8 @@
   {
     "action": "pick",
     "hand": "left",
-    "x": 0.5125,
-    "y": 0.5446153846153846
+    "x": 0.53,
+    "y": 0.56
   },
   {
     "action": "release",
@@ -105,5 +128,9 @@
   {
     "action": "release",
     "hand": "right"
+  },
+  {
+    "action": "wait",
+    "duration": 0.5
   }
 ]

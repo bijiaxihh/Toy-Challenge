@@ -106,7 +106,8 @@ configs/models.yaml         模型与接口配置示例
 需要 Python 3.11+ 与 Docker。
 
 ```bash
-# 拉取纯依赖运行镜像（不含题目；也可通过 docker/runtime.Dockerfile 本地构建）
+# 拉取默认纯依赖运行镜像（不含题目；也可从 docker/runtime.Dockerfile 自建镜像，
+# 并通过 `--build-arg BASE_IMAGE=<your-image>` 或 adapter 的 `--runtime-image` 替换为自己的镜像地址）
 docker pull ghcr.io/bijiaxihh/toy-challenge-runtime:v1
 
 # 安装 Harbor 与 ToyChallengeAgent
@@ -117,10 +118,10 @@ uv tool install --with . harbor
 
 ```bash
 # 运行单题参考解（如钓鱼题）
-harbor trial start -p tasks/induction-goliath-fishing -a oracle --force-build
+harbor trial start -p tasks/induction-goliath-fishing -a oracle
 
 # 运行全部 107 题参考解
-harbor run -p tasks/ -a oracle --force-build -n 4
+harbor run -p tasks/ -a oracle -n 4
 ```
 
 ### 3. 运行模型评测（纯视觉、无工具）
@@ -138,8 +139,7 @@ harbor run \
   --ak effort=high \
   --ak max_tokens=65536 \
   -k 3 \
-  -n 4 \
-  --force-build
+  -n 4
 ```
 
 常用 `--ak` 参数：

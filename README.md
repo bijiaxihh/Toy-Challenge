@@ -106,7 +106,8 @@ configs/models.yaml         Example model and endpoint configurations
 Requires Python 3.11+ and Docker.
 
 ```bash
-# Pull the pure runtime image (or build locally via docker/runtime.Dockerfile)
+# Pull the default pure runtime image (or build/push your own from docker/runtime.Dockerfile;
+# override per-task base image via `--build-arg BASE_IMAGE=<your-image>`)
 docker pull ghcr.io/bijiaxihh/toy-challenge-runtime:v1
 
 # Install Harbor with ToyChallengeAgent
@@ -117,10 +118,10 @@ uv tool install --with . harbor
 
 ```bash
 # Single task (e.g., fishing)
-harbor trial start -p tasks/induction-goliath-fishing -a oracle --force-build
+harbor trial start -p tasks/induction-goliath-fishing -a oracle
 
 # All 107 tasks
-harbor run -p tasks/ -a oracle --force-build -n 4
+harbor run -p tasks/ -a oracle -n 4
 ```
 
 ### 3. Run Model Evaluations (Visual-Only, Zero Tools)
@@ -138,8 +139,7 @@ harbor run \
   --ak effort=high \
   --ak max_tokens=65536 \
   -k 3 \
-  -n 4 \
-  --force-build
+  -n 4
 ```
 
 Common `--ak` options:

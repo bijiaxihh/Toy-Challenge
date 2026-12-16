@@ -18,22 +18,20 @@ async function present(dt = 0.04) {
 }
 
 async function advancePassive(dt) {
-  // Legacy action-clock packages gate their integrator on a submitted action.
-  // A wait can finish partway through this substep. Carry its unused time into
-  // the next native wait instead of silently shortening the settlement clock.
-  // Never replace a pending action, release a grip, or change held controls.
-  let remaining = dt, bridgedWait = false;
-  while (remaining > 1e-12) {
+  // Support both free-advancing fixed-substep engines (which accumulate
+  // fractional dt across calls and advance in multiples of h) and legacy
+  // action-clock packages that gate integration on a submitted passive wait.
+  let bridgedWait = false;
+  while (true) {
     const before = instance.time();
-    await instance.advance(remaining);
+    await instance.advance(dt);
     const advanced = instance.time() - before;
     if (!instance.busy()) legacyWaitPending = false;
-    if (!Number.isFinite(advanced) || advanced < 0 || advanced > remaining + 1e-8)
+    if (!Number.isFinite(advanced) || advanced < 0)
       throw new Error('Passive settlement received an invalid simulation time advance');
-    remaining -= advanced;
-    if (instance.status().phase !== 'active' || remaining <= 1e-12) return;
+    if (instance.status().phase !== 'active' || advanced > 1e-12) return;
     if (clock !== 'action' || instance.busy()) return;
-    if (bridgedWait && advanced <= 1e-12)
+    if (bridgedWait)
       throw new Error('Declared passive wait must advance simulation time');
     if (!idleWait) throw new Error('Legacy action-clock environment has no declared passive wait');
     const result = await instance.submit({...idleWait});
@@ -169,6 +167,12 @@ window.toychest = {
       timer = null;
       const before = instance.time();
       if (instance.status().phase === 'active') await advanceFixed(dt, true);
+      // If a legacy wait-gated action-clock task ended a short wait mid-substep,
+      // top up the remaining shortfall so the full 0.25s settlement interval advances.
+      while (clock === 'action' && instance.status().phase === 'active' && (before + dt - instance.time()) > 1e-8) {
+        const deficit = before + dt - instance.time();
+        await advancePassive(Math.min(0.02, deficit));
+      }
       const status = instance.status(), elapsed = instance.time() - before;
       if (status.phase === 'active' && Math.abs(elapsed - dt) > 1e-8)
         throw new Error('Passive settlement must advance time even when the toy is not busy');
