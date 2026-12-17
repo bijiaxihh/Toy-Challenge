@@ -6,6 +6,8 @@
 
 <p>
   English | <a href="README_zh.md">中文</a> &nbsp;·&nbsp;
+  <a href="https://arxiv.org/abs/2612.26079">Paper (arXiv)</a> &nbsp;·&nbsp;
+  <a href="https://huggingface.co/papers/2612.26079">HF Papers</a> &nbsp;·&nbsp;
   <a href="https://arkevo.ai/blog/how-well-have-visual-agents-mastered-basic-action-abilities/">Blog</a> &nbsp;·&nbsp;
   <a href="https://github.com/bijiaxihh/Toy-Challenge/pkgs/container/toy-challenge-runtime">Runtime Image</a> &nbsp;·&nbsp;
   <a href="https://harborframework.com/">Harbor</a>
@@ -307,7 +309,9 @@ Each trial writes binary success (`0`/`1`) to `verifier/reward.txt`, full `steps
             Bu, Fan and Xie, Longtai and Zhang, Xiaotong and
             Xiong, Fei and Wang, Benyou and Tang, Zhengyang and
             Song, Xierui},
-  year   = {2026},
-  url    = {https://arkevo.ai/blog/how-well-have-visual-agents-mastered-basic-action-abilities/}
+  year          = {2026},
+  eprint        = {2612.26079},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2612.26079}
 }
 ```
