@@ -6,6 +6,8 @@
 
 <p>
   <a href="README.md">English</a> | 中文 &nbsp;·&nbsp;
+  <a href="https://arxiv.org/abs/2612.26079">论文 (arXiv)</a> &nbsp;·&nbsp;
+  <a href="https://huggingface.co/papers/2612.26079">HF Papers</a> &nbsp;·&nbsp;
   <a href="https://arkevo.ai/blog/how-well-have-visual-agents-mastered-basic-action-abilities/">官方博客</a> &nbsp;·&nbsp;
   <a href="https://github.com/bijiaxihh/Toy-Challenge/pkgs/container/toy-challenge-runtime">运行镜像</a> &nbsp;·&nbsp;
   <a href="https://harborframework.com/">Harbor</a>
@@ -307,7 +309,9 @@ harbor run \
             Bu, Fan and Xie, Longtai and Zhang, Xiaotong and
             Xiong, Fei and Wang, Benyou and Tang, Zhengyang and
             Song, Xierui},
-  year   = {2026},
-  url    = {https://arkevo.ai/blog/how-well-have-visual-agents-mastered-basic-action-abilities/}
+  year          = {2026},
+  eprint        = {2612.26079},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2612.26079}
 }
 ```
