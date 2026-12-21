@@ -307,7 +307,7 @@ harbor run \
             Xu, Chenming and Zhang, Hejia and Chen, Shengnan and
             Zhang, Yibo and Zhang, Shuyi and Qin, Hao and
             Bu, Fan and Xie, Longtai and Zhang, Xiaotong and
-            Xiong, Fei and Wang, Benyou and Tang, Zhengyang and
+            Xiong, Fei and Wang, Benyou and Tang, David and
             Song, Xierui},
   year          = {2026},
   eprint        = {2612.26079},
